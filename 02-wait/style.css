@@ -1,0 +1,340 @@
+:root{
+  --bg:#DDE7E0; --ink:#15302A; --soft:#3F5D55; --hair:rgba(21,48,42,.42); --amber:#A9601A;
+  --day:6px;                       /* 全站的尺：1 天 = 6px */
+  --m:48px; --ax:30vw; --bar:112px; --gap:72px; --rx:78vw;
+  --px:clamp(.5px,.0639vw,1px);     /* 商品照的倍率：1440 是 .92，寬螢幕到 1 為止，不再放大 */
+  --yw:64px; --yg:104px;
+  --tx:calc(var(--ax) + var(--bar)/2 + var(--gap));
+  --G:min(54vw,calc((100svh - 118px)/.93));
+  --ripen:linear-gradient(#7DA58C 0,#93A777 7%,#B09C4C 18%,#B9862B 30%,#AE6A1C 44%,#8F4C19 62%,#6E361B 80%,#512A1C 100%);
+  --ming:"Ming","Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --num:"Num","Ming","Noto Serif TC","PMingLiU",serif;
+  --hei:"Hei","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(16px,calc(9.5px + .4375vw),21px);background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/2 var(--hei);background:var(--bg);line-break:strict;overflow-wrap:break-word}
+p{text-wrap:pretty}
+p+p{margin-top:1em}
+a{color:inherit;text-decoration:none}
+b,h1,h2,h3{font-weight:inherit}
+.nb{display:inline-block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+[tabindex="-1"]:focus{outline:0}
+.skip{position:absolute;left:var(--m);top:-80px;background:var(--ink);color:var(--bg);padding:8px 18px;z-index:9}
+.skip:focus{top:8px}
+h2{font:300 clamp(30px,2.9vw,2.75rem)/1.45 var(--ming);letter-spacing:.02em}
+h2+p{margin-top:1.1em}
+.txt{max-width:27em}
+.go{display:inline-block;padding:9px 0 7px;border-bottom:1px solid var(--ink);line-height:28px}
+.go:hover{border-bottom-width:3px;padding-bottom:5px}
+.do{display:flex;flex-wrap:wrap;column-gap:28px}
+
+/* 上緣 */
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:84px;padding:0 var(--m)}
+.names a{display:flex;gap:1.6em;font:300 1.1875rem/44px var(--ming);letter-spacing:.06em}
+nav{display:flex;gap:18px;margin-right:-6px}
+nav a{line-height:44px;font-size:1rem;min-width:44px;text-align:center}
+nav a:hover{box-shadow:inset 0 -1px 0 var(--ink)}
+
+/* 第一屏：「等」的那一點落在時間軸上，線從那裡往下掉 */
+.hero{position:relative;height:100svh;min-height:600px}
+.deng{position:absolute;top:84px;left:calc(var(--ax) - var(--G)*.41);width:var(--G)}
+.deng svg{display:block;width:100%;height:auto;overflow:visible}
+.deng .dot{fill:var(--amber)}
+.fall{position:absolute;left:var(--ax);top:calc(84px + var(--G)*.832);bottom:0;width:1px;background:var(--hair);pointer-events:none}
+.lead{position:absolute;left:calc(var(--ax) + var(--G)*.55 + 5vw);right:var(--m);bottom:64px;max-width:22em}
+.say{font:300 clamp(28px,2.7vw,2.5rem)/1.5 var(--ming);letter-spacing:.02em}
+.say+p{margin-top:1.1em}
+
+/* 時間軸 */
+.axis{position:relative;padding:22vh 0 0}
+.axis::before{content:"";position:absolute;left:var(--ax);top:0;bottom:0;width:1px;background:var(--hair)}
+.span{position:relative;display:grid;grid-template-columns:calc(var(--ax) - var(--bar)/2) var(--bar) 1fr;margin-bottom:44vh}
+.span .txt{grid-column:3;padding-left:var(--gap);padding-right:var(--m);max-width:calc(27em + var(--gap) + var(--m));margin-top:-.75em}
+.unit .txt{margin-top:-.95em}
+.bar{position:relative;grid-column:2;grid-row:1;height:calc(var(--n)*var(--day));background:
+  linear-gradient(transparent 5px,var(--bg) 5px) 0 0/100% var(--day) repeat-y,var(--fill,var(--ink))}
+.green{--fill:linear-gradient(#7DA58C,#8FA97C)}
+.boil{--fill:linear-gradient(#AE6A1C 50%,#1B1412 50%)}
+.crisp{--fill:linear-gradient(#7DA58C,#9DA85F 60%,#B79E45)}
+.four{--fill:var(--ripen)}
+.num{grid-column:1;grid-row:1;padding-left:var(--m);white-space:nowrap;font:300 1.5rem/1 var(--ming);margin-top:-.0em}
+.num b{font:200 clamp(84px,11vw,11.875rem)/.74 var(--num);letter-spacing:-.03em;margin-right:.08em;display:inline-block}
+.num.word b{font-size:clamp(64px,7.4vw,7.5rem);line-height:.95;letter-spacing:0}
+.jar .num{position:sticky;top:42vh;align-self:start}
+.jar .end{position:absolute;grid-area:auto;top:calc(120*var(--day));left:calc(var(--ax) + var(--bar)/2);right:0;max-width:none;margin:0}
+.jar .txt:not(.end){grid-row:1}
+.jar .end::before{content:"";position:absolute;top:0;left:0;right:var(--m);height:1px;background:var(--hair)}
+.jar .end p{padding-top:.6em;max-width:27em}
+.jar .end p+p{margin-top:0}
+.open-end{height:300px;background:var(--bg);border:solid var(--hair);border-width:1px 1px 0;
+  -webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
+.ripe{margin-bottom:26vh}
+
+/* 等完的東西站在線上。--h 顯示高度、--f 底部露在線以下的高度，catalog.py 填的 */
+.stand img,.ph img{display:block;width:auto;height:calc(var(--h)*var(--px));margin-bottom:calc(var(--f)*var(--px)*-1);position:relative}
+.stand{position:absolute;z-index:1;left:var(--rx);right:var(--m);top:calc(var(--n)*var(--day));margin:0;border-top:1px solid var(--hair)}
+.stand img{position:absolute;left:0;bottom:0}
+.jar .stand,.long .stand{border-color:transparent}
+.open .stand{display:none}
+
+/* 1,460 天 */
+.intro{position:relative;margin-left:var(--tx);padding:0 var(--m) 40vh 0}
+.huge{font:300 clamp(24px,2.4vw,2.25rem)/1 var(--ming);white-space:nowrap}
+.huge b{font:200 23vw/.8 var(--num);letter-spacing:-.045em;margin-left:-.05em}
+.huge span{margin-left:.6em}
+.intro .txt{margin:max(7vh,5.2vw) 0 0}
+
+.long{position:relative;height:calc(1460*var(--day));z-index:2}
+.long>.bar{position:absolute;top:0;left:calc(var(--ax) - var(--bar)/2);width:var(--bar)}
+.now{position:sticky;top:50vh;height:0;z-index:3}
+.read{display:none}
+.under{position:absolute;left:var(--m);top:14px;width:calc(var(--ax) - var(--bar)/2 - var(--m) - 28px)}
+.count,.meta,#plum{display:none}
+.js .read{display:block;position:absolute;left:var(--m);width:calc(var(--ax) + var(--bar)/2 - var(--m) + 14px);height:1px;
+  background:linear-gradient(90deg,var(--ink) calc(100% - var(--bar) - 14px),#EEF4F0 0,#EEF4F0 calc(100% - 14px),var(--ink) 0)}
+.js .count{display:block;position:absolute;left:var(--m);bottom:23px;font:300 1.125rem/1 var(--ming);white-space:nowrap}
+.count b{font:200 6.3vw/.74 var(--num);margin:0 .1em 0 .12em}
+.count i{display:inline-block;width:.56em;text-align:center;font-style:normal}
+.count i.c{width:.28em}
+.js .meta{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:0.9375rem;line-height:1.7;color:var(--soft)}
+.js #plum{display:block;width:min(100%,calc(50vh - 3.2rem - 107px));aspect-ratio:1;margin-top:22px}
+.meta .eg{flex:0 0 100%}
+.under .go{font-size:1rem}
+.now.full .go{visibility:hidden}
+.months i{position:absolute;top:calc(var(--d)*var(--day));left:calc(var(--ax) + var(--bar)/2);padding-left:14px;font:300 0.8125rem/20px var(--hei);margin-top:-10px;color:var(--soft)}
+.months i::before{content:"";position:absolute;left:0;top:10px;width:8px;height:1px;background:var(--ink)}
+.n,.s,.y{position:absolute;top:calc(var(--d)*var(--day));margin:0}
+.n{left:var(--tx);width:clamp(204px,17.5vw,16.875rem);padding-top:.35em;font-size:1rem;line-height:1.75}
+.n::before{content:"";position:absolute;top:0;left:-20px;right:0;height:1px;background:var(--hair)}
+.s{left:calc(var(--tx) + 24vw);right:var(--m);max-width:25em}
+.s h3{font:300 clamp(30px,3.5vw,3.375rem)/1.1 var(--ming);letter-spacing:-.005em;margin-bottom:.45em;white-space:nowrap}
+.aside{font:300 1.3125rem/1.9 var(--ming)}
+.y{left:calc(var(--ax) + var(--bar)/2);right:0;border-top:1px solid var(--ink);padding:18px 0 0 var(--gap);line-height:1}
+.y span{font:200 clamp(56px,6.6vw,6.5rem)/1 var(--num)}
+.y span{display:inline-block;min-width:24vw}          /* 電話跟右邊那一欄故事切齊 */
+.y small{font:400 1.0625rem/1 var(--hei);margin-left:1.2em}
+
+/* 開罐 */
+.open{position:relative;scroll-margin-top:40vh;min-height:max(620px,82vh);padding:9vh var(--m) 0 var(--tx)}
+.open::before{content:"";position:absolute;top:0;left:calc(var(--ax) + var(--bar)/2);right:0;height:1px;background:var(--ink)}
+.open .txt{max-width:none}.open p{max-width:27em}
+.open h2{white-space:nowrap;font-size:clamp(44px,6.4vw,6.25rem);line-height:1.2}
+
+/* 目錄：一條細線，一排東西，下面是名字和定價 */
+.goods{padding:16vh var(--m) 0;scroll-margin-top:-10vh}
+.goods .ghead{margin-bottom:104px}
+.shelf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.shelf ul{display:contents;list-style:none}
+.shelf li,.order{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:11.5vh}
+.ph{display:flex;align-items:flex-end;margin:0;border-bottom:1px solid var(--hair)}
+.tag{position:relative;padding:12px 12px 0 0;line-height:1.5}
+/* 編號是這條線上的刻度，跟長條旁邊的月份同一種畫法 */
+.no{display:block;font:300 .9375rem/1 var(--hei);letter-spacing:.02em}
+.no::before{content:"";position:absolute;top:0;left:0;width:1px;height:8px;background:var(--ink)}
+.tag h3{font:300 clamp(21px,1.8vw,1.75rem)/1.4 var(--ming);letter-spacing:.02em}
+.yuan{font:300 1rem/1.5 var(--ming)}
+.yuan b{font:300 clamp(17px,1.53vw,1.375rem)/1.4 var(--ming)}
+.tag small{display:block;font-size:.9375rem;color:var(--soft)}
+.order{grid-column:4/8}
+.order .ph{flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.order .ph span{font-size:1.0625rem;line-height:1.7;margin-bottom:18px}
+.order .ph b{display:block;font:200 clamp(44px,7.4vw,9rem)/.72 var(--num);letter-spacing:-.02em;white-space:nowrap;margin-bottom:.092em}   /* .092em：數字的底剛好踩在線上 */
+.order .tag{padding:27px 0 0;font-size:1.0625rem;line-height:1.9}      /* 跟旁邊的品名切齊 */
+.order .ph:hover{border-bottom-color:var(--ink)}
+.fine{font-size:.9375rem;color:var(--soft);margin-top:-5vh}
+@supports not (grid-template-rows:subgrid){.shelf li,.order{grid-row:auto;grid-template-rows:1fr auto}.tag{min-height:8.6rem}}
+
+/* 四樣的尺 */
+.four4{padding:26vh var(--m) 0}
+.ghead{display:grid;grid-template-columns:repeat(4,1fr);align-items:baseline;margin-bottom:56px}
+.ghead h2{grid-column:1/3}
+.ghead>:last-child{grid-column:3/5;margin:0;max-width:27em}
+.hang{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair);min-height:790px;grid-template-rows:auto 1fr}
+.hang article{position:relative;padding:26px 26px 0 64px}
+.mini{position:absolute;left:0;top:0;width:36px;height:calc(var(--n)*var(--day)/12);background:var(--fill)}
+.mini.boil{--fill:#1B1412}
+.mini.none{height:64px;border:solid var(--hair);border-width:0 1px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.hang h3{font:300 2.125rem/1.3 var(--ming);letter-spacing:.03em}
+.hang p{font-size:1rem;line-height:1.85;margin-top:14px}
+.hang .spec{font-size:1rem;line-height:1.7;margin-top:10px;color:var(--soft)}
+.hang .mat{color:var(--soft)}.mat .nb{white-space:nowrap}
+.buy{grid-column:1/4;align-self:end;max-width:35rem}
+.buy p{margin:0 0 22px;font-size:1.0625rem;line-height:2}
+.tel{display:block;border-top:1px solid var(--ink);padding:14px 0 20px}
+.tel span{display:block;font-size:1.0625rem;line-height:1.7}
+.tel b{display:block;font:200 clamp(44px,6.2vw,6rem)/1.1 var(--num);letter-spacing:-.02em;white-space:nowrap}
+.tel:hover{border-top-width:3px;padding-top:12px}
+
+/* 換一把尺 */
+.far{display:grid;grid-template-columns:var(--tx) 1fr;padding:30vh var(--m) 0 0}
+.far .txt{padding-left:var(--m);padding-right:56px;align-self:end}
+.years{position:relative;height:640px}
+.yb{position:absolute;bottom:40px;width:var(--yw);background:linear-gradient(transparent 7px,var(--bg) 7px) 0 0/100% 8px repeat-y,var(--c)}
+.jar4{left:0;height:32px;--c:var(--ripen)}
+.tree{left:var(--yg);height:360px;--c:linear-gradient(transparent 0,#5F7D6C 40px)}
+.home{left:calc(var(--yg)*2);height:560px;--c:linear-gradient(transparent 0,var(--ink) 40px)}
+.lead-l{position:absolute;left:calc(var(--yg)*2 + var(--yw));top:0;width:60px;height:600px;color:var(--ink)}
+.years ol{list-style:none}
+.years li{position:absolute;left:calc(var(--yg)*2 + var(--yw) + 62px);font-size:1rem;line-height:28px;margin-top:-14px;white-space:nowrap}
+.cap{position:absolute;bottom:0;margin:0;font-size:0.9375rem;line-height:28px;white-space:nowrap}
+.c1{left:0}.c2{left:var(--yg)}.c3{left:calc(var(--yg)*2)}
+
+/* 山上、山下 */
+.places{display:grid;grid-template-columns:1fr 1fr;padding:32vh var(--m) 0;gap:0 9vw}
+.places article{max-width:35em}
+.down{margin-top:300px}
+.where{font:300 1.25rem/1 var(--ming);margin-bottom:18px}
+.places h2{font-size:clamp(40px,5.4vw,5.25rem);line-height:1.15;margin-left:-.04em;white-space:nowrap}
+.places h2+p{margin-top:1.6em}
+dl{margin-top:2.4em;border-bottom:1px solid var(--hair)}
+dl div{display:grid;grid-template-columns:6.4em 1fr;border-top:1px solid var(--hair);padding:9px 0;line-height:1.7}
+dt{color:var(--soft);font-size:1rem}
+dd a{position:relative;display:inline-block;min-height:44px;padding:8px 0;margin:-8px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+dd a:hover{text-decoration-thickness:2px}
+dd a:focus-visible{padding:8px 12px;margin:-8px -12px;outline-offset:-8px}      /* 外框收在這一行，不劃到下一行字 */
+dd .nb{display:inline;white-space:nowrap}
+.down dl div{grid-template-columns:9em 1fr}
+
+.oem{display:grid;grid-template-columns:var(--tx) 1fr 1fr;padding:32vh var(--m) 0 0}
+.oem h2{padding-left:var(--m)}
+.oem p{margin:0;padding-right:4vw}
+.call{padding:30vh var(--m) 0 var(--tx)}
+.call .tel{padding:18px 0 34px}
+.call .tel b{font-size:clamp(46px,8vw,8rem)}
+.call h2{margin-bottom:.6em}
+footer{padding:14vh 200px 48px var(--m);font-size:0.875rem;line-height:1.9;color:var(--soft);max-width:62em}
+footer p:first-child{font:300 1.125rem/1.6 var(--ming);color:var(--ink)}
+
+/* 寬螢幕：軸線、邊界、長條跟著往右長，字跟著根字級放大，構圖的重心留在中間 */
+@media (min-width:1441px){
+  :root{--w:calc(100vw - 1440px);--ax:calc(30vw + var(--w)*.1);--m:calc(48px + var(--w)*.06);--bar:calc(112px + var(--w)*.06);
+    --gap:calc(72px + var(--w)*.04);--yw:calc(64px + var(--w)*.05);--yg:calc(104px + var(--w)*.09)}
+}
+@media (min-width:1700px){
+  .open{min-height:62vh}
+  .far{--yw:calc(64px + var(--w)*.1);--yg:calc((var(--rx) - var(--tx) - 62px - var(--yw))/2)}   /* 年份那排字落在照片的線上 */
+  .far .txt{max-width:calc(27em + var(--m) + 56px)}
+}
+@media (max-width:1240px){.ten .stand,.two .stand,.ripe .stand{display:none}
+  .oem{grid-template-columns:var(--tx) 1fr}.oem h2{grid-row:1/3}.oem p{max-width:30em;padding:0}.oem p+p{margin-top:1em}
+}
+@media (max-width:1100px) and (min-width:861px){
+  :root{--bar:84px;--gap:58px;--m:32px}
+  .hang article{padding-left:50px;padding-right:8px}
+  .mini{width:26px}
+}
+
+/* 手機：軸線搬到左緣，讀數變成上緣一條 */
+@media (max-width:860px){
+  :root{--px:.86px;--m:20px;--ax:38px;--bar:36px;--gap:28px;--G:min(94vw,58svh);--tx:88px}
+  body{line-height:1.95}
+  h2{font-size:29px}
+  .top{height:56px}
+  .names .n2,nav .wide{display:none}
+  .names a{font-size:18px}
+  nav{gap:4px}
+  .hero{height:auto;min-height:100svh;padding:calc(56px + var(--G)*.93 + 40px) 20px 40px var(--tx)}
+  .deng{top:60px;left:calc(50% - var(--G)*.5)}
+  .fall{left:var(--ax);top:calc(60px + var(--G)*.93 + 14px);background:none;border:solid var(--hair);border-width:1px 0 0 1px;width:calc(50% - var(--G)*.09 - var(--ax) + 1px)}
+  .fall::before{content:"";position:absolute;right:0;bottom:100%;width:1px;height:calc(var(--G)*.098 + 14px);background:var(--hair)}
+  .lead{position:static;max-width:none}
+  .say{font-size:28px;line-height:1.45}
+  .lead{display:flex;flex-direction:column}
+  .lead p:not(.say){line-height:1.85}
+  .lead p+p{margin-top:.8em}
+  .lead .do{order:1;margin-top:.3em}
+  .lead .who1{order:2;margin-top:1.4em}      /* 手機的第一屏短，電話要先露出來 */
+  .do{column-gap:16px}
+  .hero .more{display:none}
+  .axis{padding-top:12vh}
+  .span{grid-template-columns:20px 36px 1fr;margin-bottom:30vh}
+  .span .txt{padding:0 20px 0 32px;margin-top:-.65em}
+  .num{grid-column:3;grid-row:1;padding:0 0 26px 32px;font-size:20px}
+  .num b{font-size:104px}
+  .num.word b{font-size:72px}
+  .span .bar{grid-row:1/4}
+  .ten .txt,.two .txt,.ripe .txt,.jar .txt:not(.end){grid-row:2}
+  .jar{grid-template-rows:auto auto 1fr;margin-bottom:calc(30vh + 48px)}
+  .jar .num{position:static}
+  .span .end{margin:0;right:0}
+  .ten,.two,.ripe{grid-template-rows:auto auto 0}
+  .intro{margin-left:88px;padding:0 20px 34vh 0}
+  .huge b{font-size:min(27vw,150px)}
+  .huge{font-size:20px}
+  .huge span{margin-left:8px}
+  .intro .txt{margin-top:40px}
+  .now{top:72px}
+  .under{left:0;top:auto;bottom:0;width:100%}
+  .now::before{content:"";position:absolute;inset:auto 0 0 0;height:72px;background:var(--bg);border-bottom:1px solid var(--ink)}
+  .js .read,.js .meta{display:none}
+  .js .count{left:20px;bottom:20px;z-index:1}
+  .count b{font-size:42px}
+  .under{height:72px;pointer-events:none}
+  .under .go{position:absolute;right:96px;bottom:14px;pointer-events:auto}
+  .js #plum{position:absolute;right:16px;bottom:5px;width:62px;margin:0}
+  .months i{padding-left:10px}
+  .months i::before{width:6px}
+  .n{left:104px;right:20px;width:auto}
+  .n::before{left:0}
+  .s{left:104px;right:20px}
+  .s h3{font-size:clamp(24px,8.2vw,34px)}
+  .aside{font-size:19px}
+  .y{padding-left:48px}
+  .y span{display:block;min-width:0;margin-bottom:8px}
+  /* 跳到開罐時，上緣那條會蓋住線上的東西，所以手機把罐子放在「可以開了」下面自己的線上 */
+  .open{scroll-margin-top:72px;min-height:0;padding:14vh 20px 0 88px}
+  .open::before{top:-1px}
+  .open .stand{display:block;position:relative;left:auto;right:auto;top:auto;height:calc(222*var(--px) + 34px);margin:0 -20px 30px 0;border-top:0;border-bottom:1px solid var(--hair)}
+  .long .stand{display:none}
+  .open h2{font-size:min(48px,13vw)}
+  .goods{padding-top:20vh}
+  .four4{padding:18vh 20px 0}
+  .ghead{display:block;margin-bottom:36px}
+  .ghead>:last-child{margin-top:.8em}
+  .goods .ghead{margin-bottom:56px}
+  .shelf{grid-template-columns:1fr 1fr}
+  .shelf li,.order{margin-bottom:44px}
+  .tag h3{font-size:24px}
+  .yuan b{font-size:22px}
+  .order{grid-column:1/3;margin-top:16px}
+  .order .ph b{font-size:min(14.6vw,84px)}
+  .order .tag{padding-top:16px}
+  .fine{margin-top:0}
+  .jar .stand{left:auto;right:20px;width:calc(146*var(--px))}
+  .hang{display:block;min-height:0}
+  .hang article{padding:22px 0 0 60px;margin-bottom:52px;border-top:1px solid var(--hair)}
+  .hang article:first-child{border-top:0}
+  .hang article.longest{min-height:750px;margin:0}
+  .buy{position:relative;margin:-150px 0 0 60px;min-height:150px}   /* relative：不然會被紫蘇梅那格蓋住，電話按不到 */
+  .call .tel b{font-size:min(13.6vw,72px)}
+  .far{display:block;padding:20vh 20px 0}
+  .far .txt{padding:0 0 56px}
+  .years{--yw:clamp(26px,8.7vw,34px);--yg:clamp(50px,14.8vw,58px)}
+  .lead-l{width:34px;height:600px}
+  .years li{left:calc(var(--yg)*2 + var(--yw) + 40px);font-size:15px}
+  .places{display:block;padding:20vh 20px 0}
+  .down{margin-top:18vh}
+  .places h2{font-size:52px}
+  dl div,.down dl div{grid-template-columns:5em 1fr}
+  .down dl div:last-child{display:block}
+  .oem{display:block;padding:20vh 20px 0}
+  .oem h2{padding:0;margin-bottom:.8em}
+  .oem p{max-width:none}
+  .call{padding:20vh 20px 0}
+  footer{padding:12vh 20px 88px}
+}
+/* 平板直放、手機橫放：一排四樣，百香の心右邊接電話 */
+@media (min-width:640px) and (max-width:860px){
+  .shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .order{grid-column:2/5;margin-top:0}
+  .order .ph b{font-size:min(11vw,92px)}
+}
+@media (max-width:345px){
+  :root{--px:.8px}
+  .cap,.years li{font-size:14px}
+  .years li:nth-child(-n+3){right:0;line-height:22px;margin-top:-11px;white-space:normal}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

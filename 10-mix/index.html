@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>調一杯寶來梅子｜龍山農場、七彩湖生技</title>
+<meta name="description" content="龍山農場在高雄六龜寶來種梅、做梅子，七彩湖生技在高雄燕巢，是登記做食品和飲料的工廠。2026 年商品目錄 17 樣都有標價：脆梅 250 元、梅漿 380 元、梅精 800 元。訂購打給龍山農場 07-688-2225，談代工請來電。">
+<meta name="theme-color" content="#BFF0DC">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#menu">跳到菜單和定價</a>
+
+<section class="hero" id="mix" data-temp="cold" aria-labelledby="h1">
+  <header class="top">
+    <p class="brand"><a href="#farm">龍山農場</a><a href="#factory">七彩湖生技</a></p>
+    <nav aria-label="主選單">
+      <a class="nav-menu" href="#menu">菜單<span class="wide">和定價</span></a>
+      <a href="#ripeness">怎麼做的</a>
+      <a class="nav-oem" href="#oem"><span class="wide">談</span>代工</a>
+      <a href="#story">這家人</a>
+      <a class="nav-call" href="#contact">電話<span class="wide">和地址</span></a>
+    </nav>
+  </header>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="counter" aria-hidden="true"></div>
+
+  <div class="title">
+    <h1 id="h1"><span>調一杯</span><span>寶來梅子</span></h1>
+    <p class="who">龍山農場在高雄六龜的寶來，種梅、收梅、做梅子。七彩湖生技在高雄燕巢，是登記做食品和飲料的工廠。兩邊是同一家人。</p>
+    <p class="go"><a class="btn" href="#menu">看菜單，17 樣都有標價</a></p>
+  </div>
+
+  <div class="stage">
+    <div class="slot" id="slot">
+      <noscript>
+        <svg viewBox="0 0 300 500" class="ns-glass" aria-hidden="true"><path d="M10 10H290L255 490H45Z" fill="#fff" fill-opacity=".45"/><path d="M22 105H278L250 455H50Z" fill="#FFB52E"/><ellipse cx="150" cy="105" rx="128" ry="16" fill="#FFD36B"/><path d="M40 40L62 440" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".8"/></svg>
+      </noscript>
+    </div>
+    <div class="lever" id="lever">
+      <span class="lever-cap" aria-hidden="true">水多</span>
+      <div class="track" id="track">
+        <span class="water" aria-hidden="true"></span>
+        <span class="notch" style="--k:4" aria-hidden="true">10</span>
+        <span class="notch" style="--k:3" aria-hidden="true">9</span>
+        <span class="notch" style="--k:2" aria-hidden="true">8</span>
+        <span class="notch" style="--k:1" aria-hidden="true">7</span>
+        <span class="notch" style="--k:0" aria-hidden="true">6</span>
+        <input type="range" id="ratio" min="6" max="10" step="1" value="8" aria-label="1 份梅漿要加幾份水" aria-valuetext="加 8 份水，中間">
+        <span class="knob" aria-hidden="true"><b data-n>8</b></span>
+      </div>
+      <span class="lever-cap" aria-hidden="true">水少</span>
+    </div>
+  </div>
+
+  <div class="order">
+    <fieldset class="temp js-only">
+      <legend class="vh">冷的還是熱的</legend>
+      <label><input type="radio" name="temp" value="cold" checked><span>冷的</span></label>
+      <label><input type="radio" name="temp" value="hot"><span>熱的</span></label>
+    </fieldset>
+
+    <div class="cuplabel">
+      <p class="cl-head"><b>梅漿加水</b><span class="cl-ice">冰塊 <span data-ice>正常</span></span></p>
+      <p class="cl-ratio"><span>梅漿 <b>1</b> 份</span> <span>水 <b data-n>8</b> 份</span></p>
+      <p class="how-calc"><span class="nb">梅漿要加水稀釋 6 到 10 倍，</span><span class="nb">這裡用 1 份梅漿加 6 到 10 份水來算。</span></p>
+      <ol class="levels" start="6">
+        <li data-l="6"><span class="nojs">加 6 份水</span><strong>最濃</strong>
+          <span class="is-cold">水放得最少，梅漿的比例最高。</span>
+          <span class="is-hot">水放得最少，梅漿的比例最高。</span></li>
+        <li data-l="7"><span class="nojs">加 7 份水</span><strong>濃一點</strong>
+          <span class="is-cold">比最濃的那杯多加 1 份水。</span>
+          <span class="is-hot">比最濃的那杯多加 1 份熱水。</span></li>
+        <li data-l="8" class="on"><span class="nojs">加 8 份水</span><strong>中間</strong>
+          <span class="is-cold">先從這裡試。<span class="js-only">想濃想淡，再上下拉。</span></span>
+          <span class="is-hot">熱的也先從這裡試。<span class="js-only">想濃想淡，再上下拉。</span></span></li>
+        <li data-l="9"><span class="nojs">加 9 份水</span><strong>淡一點</strong>
+          <span class="is-cold">比最淡的那杯少加 1 份水。</span>
+          <span class="is-hot">比最淡的那杯少加 1 份熱水。</span></li>
+        <li data-l="10"><span class="nojs">加 10 份水</span><strong>最淡</strong>
+          <span class="is-cold">加到這裡，水就快滿了。<span class="js-only">冰塊也少放兩顆。</span></span>
+          <span class="is-hot">加到這裡，熱水就快滿了。端的時候小心。</span></li>
+      </ol>
+      <div class="cl-yield">
+        <p>一瓶 600 毫升，大約可以調出</p>
+        <p class="ml"><b data-ml>5,400</b> 毫升</p>
+        <div class="cups" aria-hidden="true"></div>
+        <p>500 毫升的杯子，可以倒滿 <span data-cups>10</span> 杯。</p>
+        <p class="calc"><span class="nb">算法：600 ×（1＋<span data-n>8</span>）＝<span data-ml>5,400</span>。</span><span class="nb is-cold">冰塊沒算進去。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="marquee" id="marquee">
+  <button type="button" class="mq-btn" aria-pressed="false" aria-label="暫停跑馬燈"><i aria-hidden="true"></i></button>
+  <div class="mq-view"><div class="mq-run">
+    <p><span>脆梅封罐 120 天</span><i></i><span>紫蘇梅至少醃 4 年</span><i></i><span>梅精熬 48 小時</span><i></i><span>50 公斤青梅熬成 1 公斤</span><i></i><span>梅漿加水稀釋 6 到 10 倍</span><i></i></p>
+    <p aria-hidden="true"><span>脆梅封罐 120 天</span><i></i><span>紫蘇梅至少醃 4 年</span><i></i><span>梅精熬 48 小時</span><i></i><span>50 公斤青梅熬成 1 公斤</span><i></i><span>梅漿加水稀釋 6 到 10 倍</span><i></i></p>
+  </div></div>
+</div></div>
+
+<main>
+<section class="menu" id="menu" aria-labelledby="h-menu">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <path id="b1" d="M194 100C192 108 188 116 184 123C180 129 176 136 172 141C167 147 162 152 156 156C151 160 144 162 137 165C131 167 125 167 118 169C112 171 107 174 100 177C93 180 85 186 76 188C68 189 57 190 50 186C43 183 36 175 33 167C30 159 31 148 30 140C30 132 32 125 32 118C31 112 29 106 28 100C26 94 24 87 24 80C24 73 25 65 28 58C30 52 34 45 39 39C43 33 48 26 54 21C60 16 68 10 75 9C83 7 93 8 100 11C107 14 114 22 119 27C125 33 128 39 133 43C138 46 144 47 151 49C157 52 167 53 174 57C181 61 189 68 192 75C195 83 195 92 194 100ZM169 30a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+    <path id="b2" d="M192 100C194 108 192 117 189 124C186 131 179 137 173 142C168 148 162 152 157 157C151 162 147 167 142 172C136 178 131 185 124 189C117 193 108 196 100 195C92 195 83 190 77 185C71 181 66 172 62 166C58 160 56 153 52 148C48 143 43 140 38 136C32 132 24 128 19 122C14 116 9 108 8 100C6 92 8 83 11 76C14 69 21 63 27 58C32 52 38 48 43 43C49 38 53 33 58 28C64 22 69 15 76 11C83 7 92 4 100 5C108 5 117 10 123 15C129 19 134 28 138 34C142 40 144 47 148 52C152 57 157 60 162 64C168 68 176 72 181 78C186 84 191 92 192 100ZM6 30a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM28 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z"/>
+    <path id="b3" d="M180 100C177 107 170 112 167 118C165 124 164 129 163 136C162 144 163 153 161 161C158 168 152 176 146 180C140 184 130 183 122 184C115 184 108 182 100 182C92 182 85 185 77 185C69 185 59 187 51 184C44 181 36 175 33 167C29 160 30 149 29 141C29 133 31 126 30 119C29 112 25 107 23 100C21 93 17 85 18 78C18 71 23 63 28 58C32 53 41 51 46 46C52 42 57 39 62 34C67 29 71 20 77 15C83 9 92 2 100 1C108 0 118 4 125 8C132 13 137 21 142 27C148 33 152 38 158 42C163 47 171 50 176 56C181 62 186 69 187 77C187 84 183 93 180 100ZM175 176a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z"/>
+    <path id="b4" d="M181 100C182 107 181 115 179 121C177 128 173 134 168 140C164 145 158 149 153 153C148 157 142 160 137 164C131 167 126 171 120 174C114 178 107 182 100 184C93 187 84 189 76 189C68 189 59 188 52 184C45 180 38 173 34 166C29 160 27 150 27 142C26 134 28 126 30 119C31 112 34 106 36 100C38 94 39 90 40 84C40 78 40 72 40 66C41 59 41 51 43 43C46 36 49 27 55 21C60 15 68 10 75 7C83 4 92 4 100 6C108 7 116 11 123 16C129 20 135 26 140 31C145 36 149 42 153 47C157 52 161 57 165 63C168 68 172 74 175 80C178 86 181 93 181 100ZM6 172a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z"/>
+    <path id="b5" d="M180 100C177 107 171 112 168 118C165 124 165 130 163 136C162 143 163 152 160 160C158 168 154 178 148 184C142 189 133 194 125 194C117 195 108 192 100 189C92 185 86 179 80 175C74 171 69 168 62 165C56 162 49 161 43 157C36 154 29 150 24 144C18 139 14 131 13 123C11 116 12 107 14 100C15 93 18 86 20 79C23 72 25 65 28 58C31 52 33 44 38 38C42 32 48 25 55 22C61 18 70 17 78 17C85 17 93 20 100 22C107 24 113 26 119 28C126 29 133 28 141 30C148 31 158 31 165 35C173 38 181 44 185 51C190 58 191 68 190 76C189 84 184 93 180 100ZM174 22a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM163 8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"/>
+    <path id="b6" d="M181 100C183 107 185 115 184 122C183 130 178 137 174 143C170 149 164 153 159 159C154 164 149 170 144 176C138 181 132 189 125 192C117 196 108 197 100 195C92 193 85 186 78 180C72 175 69 167 64 163C58 159 53 157 46 154C39 151 30 149 23 144C17 139 10 132 8 125C6 117 7 108 9 100C11 92 15 85 18 78C20 71 22 64 25 57C28 50 32 42 37 37C43 32 51 29 58 27C65 25 73 27 80 26C87 26 93 25 100 23C107 21 115 16 123 14C131 13 142 11 150 14C157 17 164 25 168 32C172 40 171 50 172 58C173 66 173 73 174 80C176 87 179 93 181 100ZM1 36a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z"/>
+    <path id="b7" d="M188 100C191 108 195 117 194 125C194 134 191 143 185 149C180 155 171 160 163 163C155 166 145 165 138 166C131 167 125 166 118 168C112 170 107 173 100 176C93 178 85 183 77 184C69 185 60 186 52 183C45 180 37 174 32 168C28 161 25 152 23 144C22 137 22 128 22 121C21 114 22 107 22 100C22 93 21 86 22 79C24 72 25 65 28 58C31 52 35 45 40 40C45 35 51 30 57 26C63 22 70 18 77 15C84 12 92 10 100 9C108 9 116 9 124 12C131 15 138 20 143 25C148 31 152 39 155 45C159 51 160 57 164 63C167 69 170 74 175 80C179 86 185 92 188 100ZM181 160a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/>
+    <path id="b8" d="M186 100C189 107 188 116 186 123C184 130 178 136 174 143C170 149 165 154 160 160C156 167 152 175 147 181C141 187 133 193 125 195C118 197 108 194 100 191C92 188 86 180 80 176C74 171 69 167 63 163C58 160 51 159 45 155C39 151 32 147 29 141C26 135 25 127 25 120C24 113 26 107 26 100C26 93 24 87 23 79C22 72 18 62 20 54C21 45 24 36 30 30C36 25 46 22 54 20C62 18 70 19 78 18C86 18 93 16 100 15C107 15 116 13 123 15C130 16 138 21 142 26C147 32 149 41 152 48C155 54 156 61 159 66C162 71 168 75 172 81C177 86 184 93 186 100ZM9 20a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z"/>
+  </defs></svg>
+  <div class="wall">
+    <header class="mhead">
+      <h2 id="h-menu" class="tilt"><span class="ln">菜單看這邊，</span><span class="ln">一共 17 樣。</span></h2>
+      <div>
+        <p class="lead"><span class="nb">2026 年「龍山梅」商品目錄</span><span class="nb">的東西都在這，</span><span class="nb">標的是定價。</span><span class="nb">看好了就打給農場。</span></p>
+        <p class="act"><a class="btn" href="tel:+88676882225">打給農場 <span class="nb">07-688-2225</span></a></p>
+      </div>
+    </header>
+
+    <div class="board">
+      <section class="panel p-jar" aria-labelledby="m-jar">
+        <h3 id="m-jar">罐裝</h3>
+        <p class="pn">梅精是圓罐，附紙盒。<span class="nb">其他三樣是玻璃罐，</span><span class="nb">牛皮紙封口。</span></p>
+        <ul>
+        <li class="it" data-no="1" data-n="脆梅" data-p="250" style="--c:#B7D433;--r:-2deg"><div class="cell"><button type="button" class="hit js-only" aria-label="脆梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b1"/></svg><span class="stk"><img src="img/cuimei.webp" width="164" height="250" loading="lazy" decoding="async" alt="脆梅，玻璃罐、牛皮紙封口，綠色標籤"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>1</b></span></span><span class="ln2"><b class="nm">脆梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>250</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="2" data-n="紫蘇梅" data-p="250" style="--c:#C2185B;--r:1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="紫蘇梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b3"/></svg><span class="stk"><img src="img/zisumei.webp" width="163" height="245" loading="lazy" decoding="async" alt="紫蘇梅，玻璃罐、牛皮紙封口，紫色標籤"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>2</b></span></span><span class="ln2"><b class="nm">紫蘇梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>250</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="3" data-n="蜜梅" data-p="250" style="--c:#FFC93C;--r:-1deg"><div class="cell"><button type="button" class="hit js-only" aria-label="蜜梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b6"/></svg><span class="stk"><img src="img/mimei.webp" width="164" height="249" loading="lazy" decoding="async" alt="蜜梅，玻璃罐、牛皮紙封口，橘色標籤"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>3</b></span></span><span class="ln2"><b class="nm">蜜梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>250</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="4" data-n="梅精" data-p="800" style="--c:#7FDDBB;--r:2deg"><div class="cell"><button type="button" class="hit js-only" aria-label="梅精加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b5"/></svg><span class="stk"><img src="img/meijing.webp" width="198" height="154" loading="lazy" decoding="async" alt="梅精，深色圓罐，旁邊是六角形紙盒"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>4</b><span class="boxed">有外盒</span></span></span><span class="ln2"><b class="nm">梅精</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>800</b><small>元</small></span></span></div></li>
+        </ul>
+      </section>
+
+      <section class="panel p-bot" aria-labelledby="m-bot">
+        <h3 id="m-bot">瓶裝</h3>
+        <p class="pn">玻璃瓶，都附長紙盒。</p>
+        <ul>
+        <li class="it" data-no="5" data-n="梅漿" data-p="380" style="--c:#FF9330;--r:-1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="梅漿加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b7"/></svg><span class="stk"><img src="img/meijiang.webp" width="162" height="333" loading="lazy" decoding="async" alt="梅漿，玻璃瓶，旁邊是長紙盒"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>5</b></span></span><span class="ln2"><b class="nm">梅漿</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>380</b><small>元</small></span><span class="boxed">有外盒</span></span></div></li>
+        <li class="it" data-no="6" data-n="梅醋" data-p="480" style="--c:#FFC93C;--r:1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="梅醋加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b4"/></svg><span class="stk"><img src="img/meicu.webp" width="172" height="333" loading="lazy" decoding="async" alt="梅醋，玻璃瓶，旁邊是綠色長紙盒"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>6</b></span></span><span class="ln2"><b class="nm">梅醋</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>480</b><small>元</small></span><span class="boxed">有外盒</span></span></div></li>
+        <li class="it" data-no="7" data-n="紫蘇梅汁" data-p="200" style="--c:#FF5A92;--r:-1deg"><div class="cell"><button type="button" class="hit js-only" aria-label="紫蘇梅汁加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b8"/></svg><span class="stk"><img src="img/zisumeizhi.webp" width="171" height="333" loading="lazy" decoding="async" alt="紫蘇梅汁，玻璃瓶，旁邊是紫色長紙盒"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>7</b></span></span><span class="ln2"><b class="nm">紫蘇梅汁</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span><span class="boxed">有外盒</span></span></div></li>
+        </ul>
+      </section>
+
+      <section class="panel p-can" aria-labelledby="m-can">
+        <div class="ph"><h3 id="m-can">透明罐</h3>
+        <p class="pn">七罐長得很像，認旁邊的字。</p></div>
+        <ul>
+        <li class="it" data-no="8" data-n="梅子粉" data-p="200" style="--c:#FF9CC2;--r:-2deg"><div class="cell"><button type="button" class="hit js-only" aria-label="梅子粉加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b3"/></svg><span class="stk"><img src="img/meizifen.webp" width="141" height="174" loading="lazy" decoding="async" alt="梅子粉，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>8</b></span></span><span class="ln2"><b class="nm">梅子粉</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="9" data-n="綠茶梅" data-p="200" style="--c:#93B81F;--r:1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="綠茶梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b2"/></svg><span class="stk"><img src="img/lvcha.webp" width="138" height="148" loading="lazy" decoding="async" alt="綠茶梅，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>9</b></span></span><span class="ln2"><b class="nm">綠茶梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="10" data-n="烏龍茶梅" data-p="200" style="--c:#D9541E;--r:-1deg"><div class="cell"><button type="button" class="hit js-only" aria-label="烏龍茶梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b1"/></svg><span class="stk"><img src="img/wulong.webp" width="138" height="166" loading="lazy" decoding="async" alt="烏龍茶梅，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>10</b></span></span><span class="ln2"><b class="nm">烏龍茶梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="11" data-n="鳳梨梅" data-p="200" style="--c:#FFF3C9;--r:2deg"><div class="cell"><button type="button" class="hit js-only" aria-label="鳳梨梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b5"/></svg><span class="stk"><img src="img/fengli.webp" width="140" height="169" loading="lazy" decoding="async" alt="鳳梨梅，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>11</b></span></span><span class="ln2"><b class="nm">鳳梨梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="12" data-n="甜菊梅" data-p="200" style="--c:#7FDDBB;--r:-1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="甜菊梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b4"/></svg><span class="stk"><img src="img/tianju.webp" width="140" height="176" loading="lazy" decoding="async" alt="甜菊梅，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>12</b></span></span><span class="ln2"><b class="nm">甜菊梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="13" data-n="Q梅" data-p="200" style="--c:#FF5A92;--r:1deg"><div class="cell"><button type="button" class="hit js-only" aria-label="Q梅加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b7"/></svg><span class="stk"><img src="img/qmei.webp" width="141" height="168" loading="lazy" decoding="async" alt="Q梅，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>13</b></span></span><span class="ln2"><b class="nm">Q梅</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        <li class="it" data-no="14" data-n="化應子" data-p="200" style="--c:#8E0F43;--r:-2deg"><div class="cell"><button type="button" class="hit js-only" aria-label="化應子加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b8"/></svg><span class="stk"><img src="img/huayingzi.webp" width="141" height="176" loading="lazy" decoding="async" alt="化應子，透明罐"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>14</b></span></span><span class="ln2"><b class="nm">化應子</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span></span></div></li>
+        </ul>
+      </section>
+
+      <section class="panel p-bag" aria-labelledby="m-bag">
+        <h3 id="m-bag">袋裝、盒裝</h3>
+        <p class="pn">提袋、紙盒、夾鏈袋。</p>
+        <ul>
+        <li class="it" data-no="15" data-n="薑片" data-p="200" style="--c:#FFC93C;--r:-1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="薑片加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b4"/></svg><span class="stk"><img src="img/jiangpian.webp" width="158" height="248" loading="lazy" decoding="async" alt="薑片，牛皮紙提袋"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>15</b></span></span><span class="ln2"><b class="nm">薑片</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>200</b><small>元</small></span><span class="nt">竹薑、老薑</span></span></div></li>
+        <li class="it" data-no="16" data-n="冷凍乾燥蓮霧" data-p="250" style="--c:#FF5A92;--r:1.5deg"><div class="cell"><button type="button" class="hit js-only" aria-label="冷凍乾燥蓮霧加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b3"/></svg><span class="stk"><img src="img/lianwu.webp" width="178" height="229" loading="lazy" decoding="async" alt="冷凍乾燥蓮霧，粉紅色紙盒"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>16</b></span></span><span class="ln2"><b class="nm"><span class="nb">冷凍乾燥</span><span class="nb">蓮霧</span></b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>250</b><small>元</small></span><span class="boxed">有外盒</span></span></div></li>
+        <li class="it" data-no="17" data-n="百香の心" data-p="250" style="--c:#FF9330;--r:-1deg"><div class="cell"><button type="button" class="hit js-only" aria-label="百香の心加一份"></button><span class="pic"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><use href="#b2"/></svg><span class="stk"><img src="img/baixiang.webp" width="144" height="253" loading="lazy" decoding="async" alt="百香の心，綠色夾鏈袋，旁邊一小碗百香果乾"><i class="plus" aria-hidden="true"></i><b class="no"><span class="vh">編號 </span>17</b></span></span><span class="ln2"><b class="nm">百香の心</b><i class="dots" aria-hidden="true"></i><span class="pr"><span class="vh">定價</span><b>250</b><small>元</small></span><span class="nt">百香果乾</span></span></div></li>
+        </ul>
+      </section>
+
+      <section class="panel p-how" id="slip" aria-labelledby="m-how">
+        <h3 id="m-how">怎麼訂</h3>
+        <p class="pn"><span class="nb">打給龍山農場，</span><span class="nb">說品名和數量。</span><span class="nb">運費、怎麼付錢，</span><span class="nb">電話裡問。</span></p>
+        <div class="cuplabel js-only">
+          <p class="cl-head"><b>打電話前先點好</b></p>
+          <p class="empty"><span class="nb">點一下照片，</span><span class="nb">會記在這張單子上，</span><span class="nb">再點一下多一份。</span></p>
+          <ul class="picked"></ul>
+          <p class="sum" hidden>定價加起來 <b>0</b> 元</p>
+          <p class="calc" hidden><span class="nb">運費另計，以電話說的為準。</span><span class="nb">單子不會送出去，</span><span class="nb">打電話的時候照著唸。</span></p>
+          <p class="does" hidden><button type="button" class="btn copy-slip">複製單子</button><button type="button" class="wipe">全部清掉</button></p>
+          <p class="byhand" hidden><label for="slip-text"><span class="nb">這個瀏覽器不讓網頁複製，</span><span class="nb">下面的字請自己選起來複製。</span></label><textarea id="slip-text" readonly></textarea></p>
+        </div>
+        <p class="act"><a class="btn" href="tel:+88676882225">打給農場 <span class="nb">07-688-2225</span></a></p>
+      </section>
+    </div>
+    <p class="fine">照片僅供參考，包裝以實物為準。</p>
+    <p class="vh" id="said" role="status"></p>
+    <div class="jumpbar"><a class="jump" href="#slip" hidden>點了 <b>0</b> 樣，看單子</a></div>
+  </div>
+</section>
+
+<section class="band ripeness" id="ripeness" aria-labelledby="h-ripe">
+  <div class="wrap">
+    <h2 id="h-ripe" class="tilt"><span class="ln"><span class="nb">手搖店問你</span><span class="nb">幾分糖，</span></span><span class="ln"><span class="nb">我們看梅子</span><span class="nb">幾分熟。</span></span></h2>
+    <p class="lead">寶來的梅子三月下旬開始採，四月下旬收完，中間拿清明當分界。清明前採硬的，清明後採軟的，留在樹上變黃的最香。採的時間不一樣，做出來的東西就不一樣。先從菜單上挑四樣來講。</p>
+    <ul class="fruits">
+      <li><a href="#essence">
+        <svg viewBox="0 0 200 214" aria-hidden="true"><use href="#plum-bg"/><g clip-path="url(#pc)"><rect class="fill" y="107" width="200" height="120" fill="#5E8C1A"/></g><use href="#plum-line"/></svg>
+        <span class="deg">五到六分熟</span><b>梅精</b><span class="note">熬 48 小時不停火</span></a></li>
+      <li><a href="#crisp">
+        <svg viewBox="0 0 200 214" aria-hidden="true"><use href="#plum-bg"/><g clip-path="url(#pc)"><rect y="78" width="200" height="140" fill="#93B81F"/></g><use href="#plum-line"/></svg>
+        <span class="deg">七分熟</span><b>脆梅</b><span class="note">封罐放 120 天</span></a></li>
+      <li><a href="#shiso">
+        <svg viewBox="0 0 200 214" aria-hidden="true"><use href="#plum-bg"/><g clip-path="url(#pc)"><rect y="59" width="200" height="160" fill="#D3CC36"/></g><use href="#plum-line"/></svg>
+        <span class="deg">八分熟</span><b>紫蘇梅</b><span class="note">梅胚至少醃 4 年</span></a></li>
+      <li><a href="#syrup">
+        <svg viewBox="0 0 200 214" aria-hidden="true"><use href="#plum-bg"/><g clip-path="url(#pc)"><rect y="0" width="200" height="220" fill="#FFE23F"/><path d="M8 84C44 96 62 122 72 150C82 178 98 200 134 214H0V84Z" fill="#FF7A3D"/></g><use href="#plum-line"/></svg>
+        <span class="deg">樹上放到黃</span><b>梅漿</b><span class="note">加水稀釋 6 到 10 倍</span></a></li>
+    </ul>
+  </div>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <clipPath id="pc"><circle cx="100" cy="118" r="92"/></clipPath>
+    <g id="plum-bg"><circle cx="100" cy="118" r="92" fill="#FFF3C9"/></g>
+    <g id="plum-line"><circle cx="100" cy="118" r="88" fill="none" stroke="#3A0F2B" stroke-width="8"/><path d="M104 28C70 66 66 140 92 196" fill="none" stroke="#3A0F2B" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/><path d="M103 34C104 22 110 12 120 5" fill="none" stroke="#3A0F2B" stroke-width="9" stroke-linecap="round"/><path d="M146 66C160 78 168 94 170 112" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></g>
+  </defs></svg>
+</section>
+
+<section class="band essence" id="essence" aria-labelledby="h-ess">
+  <svg class="face" id="face" viewBox="0 0 800 700" aria-hidden="true">
+    <g class="cheeks"><ellipse cx="105" cy="430" rx="78" ry="52" fill="#FF5A92"/><ellipse cx="695" cy="430" rx="78" ry="52" fill="#FF5A92"/></g>
+    <g class="eyes open"><ellipse cx="215" cy="250" rx="112" ry="128" fill="#fff"/><ellipse cx="585" cy="250" rx="112" ry="128" fill="#fff"/><g class="pupils"><circle cx="215" cy="250" r="60" fill="#3A0F2B"/><circle cx="585" cy="250" r="60" fill="#3A0F2B"/><circle cx="237" cy="226" r="18" fill="#fff"/><circle cx="607" cy="226" r="18" fill="#fff"/></g></g>
+    <g class="eyes sour" fill="none" stroke="#3A0F2B" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M125 170L295 260L125 350"/><path d="M675 170L505 260L675 350"/></g>
+    <g class="eyes sweet" fill="none" stroke="#3A0F2B" stroke-width="34" stroke-linecap="round"><path d="M110 285C140 180 290 180 320 285"/><path d="M480 285C510 180 660 180 690 285"/></g>
+    <g class="mouth m-open"><path d="M285 470C320 452 480 452 515 470C520 590 470 655 400 655C330 655 280 590 285 470Z" fill="#3A0F2B"/><path d="M318 588C350 548 450 548 482 588C462 634 432 655 400 655C368 655 338 634 318 588Z" fill="#E8336F"/></g>
+    <g class="mouth m-sour"><path d="M330 560C350 524 376 596 400 560C424 524 450 596 470 560" fill="none" stroke="#3A0F2B" stroke-width="34" stroke-linecap="round"/><path d="M400 480V500M318 500L330 516M482 500L470 516M400 640V620M322 622L334 606M478 622L466 606" stroke="#3A0F2B" stroke-width="14" stroke-linecap="round"/></g>
+    <g class="mouth m-sweet"><path d="M270 500C330 560 470 560 530 500" fill="none" stroke="#3A0F2B" stroke-width="34" stroke-linecap="round"/><path d="M420 545C420 620 505 620 500 530C478 540 450 545 420 545Z" fill="#E8336F"/></g>
+    <g class="drip"><path d="M-400 -300H1200V0C1100 0 1090 46 1050 46S1000 0 940 0H470C440 0 432 40 432 90V225C432 262 368 262 368 225V90C368 40 360 0 330 0H-10C-40 0 -50 70 -90 70S-140 0 -180 0H-400Z" fill="#1E0815"/><path d="M386 60V170" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></g>
+    <g class="drop"><path d="M400 238C424 280 440 300 440 324A40 40 0 0 1 360 324C360 300 376 280 400 238Z" fill="#1E0815"/><path d="M380 326A20 20 0 0 0 392 344" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="8" stroke-linecap="round"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="h-ess" class="tilt">梅精，<br>很酸。</h2>
+      <p>清明前採的青梅，五到六分熟，去籽取肉、榨汁，小火連續熬 48 小時。50 公斤青梅，熬到最後剩 1 公斤，顏色是烏黑的。</p>
+      <p>一入口眼睛會先瞇起來，等一下才回甘。</p>
+      <p class="act js-only"><button type="button" class="btn" id="lick">舔一口看看</button><output class="say" id="lick-say" for="lick"></output></p>
+      <div class="real"><img src="img/meijing.webp" width="198" height="154" loading="lazy" decoding="async" alt="梅精，深色圓罐，旁邊是六角形紙盒"><p><span><span class="nb">菜單上的 4 號，</span><span class="nb">在罐裝那一區</span></span><a href="#m-jar">回菜單看定價</a><a href="tel:+88676882225">打給農場</a></p></div>
+      <dl class="tag"><div><dt>品名</dt><dd>梅精</dd></div><div><dt>規格</dt><dd>50 毫升</dd></div><div><dt>原料</dt><dd>青梅</dd></div><div><dt>時間</dt><dd>熬 48 小時</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="band crisp" id="crisp" aria-labelledby="h-crisp">
+  <div class="wrap">
+    <h2 id="h-crisp"><span class="tilt a">脆梅吃完，</span><span class="tilt b">汁不要倒。</span></h2>
+    <div class="jarbox">
+      <svg class="jar" id="jar" viewBox="0 0 420 560" aria-hidden="true">
+        <defs><clipPath id="jc"><path d="M62 150C62 128 78 118 100 118H320C342 118 358 128 358 150V480C358 512 338 532 306 532H114C82 532 62 512 62 480Z"/></clipPath></defs>
+        <path d="M46 150C46 118 66 102 96 102H324C354 102 374 118 374 150V482C374 524 348 548 308 548H112C72 548 46 524 46 482Z" fill="#fff" fill-opacity=".62"/>
+        <g clip-path="url(#jc)">
+          <g class="juice"><rect x="40" y="170" width="340" height="560" fill="#E9D94A"/><rect x="40" y="170" width="340" height="16" fill="#FBF3A2"/></g>
+          <g class="ices"><rect x="96" y="196" width="92" height="92" rx="20" transform="rotate(-14 142 242)" fill="#fff" fill-opacity=".82"/><rect x="196" y="182" width="92" height="92" rx="20" transform="rotate(12 242 228)" fill="#fff" fill-opacity=".72"/><rect x="250" y="262" width="86" height="86" rx="20" transform="rotate(-22 293 305)" fill="#fff" fill-opacity=".6"/></g>
+          <g class="pl" style="--i:4"><use href="#cp" x="134" y="300"/></g>
+          <g class="pl" style="--i:3"><use href="#cp" x="262" y="292"/></g>
+          <g class="pl" style="--i:2"><use href="#cp" x="122" y="428"/></g>
+          <g class="pl" style="--i:1"><use href="#cp" x="298" y="426"/></g>
+          <g class="pl" style="--i:0"><use href="#cp" x="210" y="452"/></g>
+        </g>
+        <g class="jstraw"><path d="M232 520L300 10" stroke="#C2185B" stroke-width="30" stroke-linecap="round"/><path d="M243 440L250 386M262 296L269 242M281 152L288 98" stroke="#FF8DB5" stroke-width="30"/></g>
+        <path d="M84 170V440" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M84 474V484" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+        <g class="lid"><rect x="70" y="24" width="280" height="86" rx="20" fill="#C2185B"/><path d="M110 44V90M150 44V90M190 44V90M230 44V90M270 44V90M310 44V90" stroke="#8E0F43" stroke-width="10" stroke-linecap="round"/></g>
+        <defs><g id="cp"><circle r="62" fill="#6E9A17"/><path d="M4 -58C-20 -30 -22 20 -4 56" fill="none" stroke="#41640A" stroke-width="6" stroke-linecap="round"/><path d="M28 -38C38 -30 43 -18 44 -6" fill="none" stroke="#DDEE8F" stroke-width="9" stroke-linecap="round"/></g></defs>
+      </svg>
+      <p class="act js-only"><button type="button" class="btn" id="eat">吃一顆脆梅</button><output class="say" id="eat-say" for="eat"></output></p>
+    </div>
+    <div class="copy">
+      <div class="real"><img src="img/cuimei.webp" width="164" height="250" loading="lazy" decoding="async" alt="脆梅，玻璃罐、牛皮紙封口，綠色標籤"><p><span><span class="nb">菜單上的 1 號，</span><span class="nb">在罐裝那一區</span></span><a href="#m-jar">回菜單看定價</a><a href="tel:+88676882225">打給農場</a></p></div>
+      <p>罐子裡剩的梅汁，加水、加冰就是一杯。</p>
+      <p>青梅長到七分熟就採，能採的日子只有十天。用鹽醃過之後封罐，放 120 天。</p>
+    </div>
+    <dl class="tag"><div><dt>品名</dt><dd>脆梅</dd></div><div><dt>規格</dt><dd>650 公克一罐</dd></div><div><dt>原料</dt><dd>青梅、糖、鹽</dd></div><div><dt>添加</dt><dd>不添加色素、香料、防腐劑</dd></div></dl>
+  </div>
+</section>
+
+<section class="band shiso" id="shiso" aria-labelledby="h-shiso">
+  <div class="wrap">
+    <div class="platebox">
+      <svg class="plate" id="plate" viewBox="0 0 520 520" data-y="0" aria-hidden="true">
+        <g class="dish">
+          <circle cx="260" cy="260" r="256" fill="#fff"/><circle cx="260" cy="260" r="206" fill="#FFE3EE"/>
+          <g class="leaf"><g transform="rotate(38 260 260)"><path d="M260 478L314 469Q361 463 395 428L383 419Q419 410 432 377L418 372Q449 357 449 325L434 326Q459 304 450 275L436 279Q454 251 438 224L425 232Q436 199 414 175L403 186Q407 149 380 127L371 139Q367 99 335 78L328 91Q299 53 260 36Q221 53 191 92L185 78Q153 99 149 139L140 127Q113 149 117 186L106 175Q84 199 95 233L82 224Q66 251 84 280L70 275Q61 304 86 326L71 325Q71 357 102 373L88 377Q101 410 138 420L125 428Q159 463 206 469Z" fill="#5B1A4E"/><path d="M260 496V74M260 420L352 352M260 420L168 352M260 340L388 256M260 340L132 256M260 258L374 172M260 258L146 172M260 180L332 116M260 180L188 116" stroke="#8D3A79" stroke-width="6" stroke-linecap="round" fill="none"/></g></g>
+          <g class="fruit"><circle class="skin" cx="260" cy="268" r="118"/>
+            <path class="wr w0" d="M270 154C228 196 222 320 256 382"/>
+            <path class="wr w1" d="M212 176C184 214 180 262 190 300"/>
+            <path class="wr w2" d="M306 190C288 236 290 300 306 344"/>
+            <path class="wr w3" d="M168 262C168 284 174 304 184 320M340 268C338 290 334 312 324 330M224 340C228 352 233 362 240 370"/>
+            <path d="M316 178C336 192 348 210 354 232" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="13" stroke-linecap="round"/></g>
+        </g>
+        <g class="pot">
+          <path d="M20 200H-6C-26 200 -26 320 -6 320H20ZM500 200H526C546 200 546 320 526 320H500Z" fill="#E8A400"/>
+          <circle cx="260" cy="260" r="246" fill="#FFC93C"/><circle cx="260" cy="260" r="212" fill="#E8A400"/><circle cx="260" cy="264" r="206" fill="#FFE08A"/>
+          <g fill="none" stroke="#F2B92E" stroke-width="7"><circle cx="150" cy="190" r="16"/><circle cx="350" cy="392" r="20"/><circle cx="398" cy="222" r="12"/><circle cx="196" cy="410" r="11"/><circle cx="240" cy="116" r="13"/></g>
+          <g transform="rotate(-34 300 210)"><path d="M352 184C420 184 432 176 448 166C466 158 478 176 466 190C482 200 474 222 454 216C436 206 420 210 352 214Z" fill="#fff"/><path d="M182 200C182 138 262 126 312 162C340 180 356 184 366 186V212C350 214 336 222 312 236C262 270 182 262 182 200Z" fill="#C9742B"/><path d="M206 190C212 164 240 156 264 160" fill="none" stroke="#EFA45E" stroke-width="12" stroke-linecap="round"/></g>
+          <g class="inpot"><g transform="translate(178 318)"><circle r="46" fill="#7A1235"/><path d="M4 -42C-12 -20 -14 16 -2 40" stroke="#4A0A20" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20 -28C28 -22 32 -14 33 -4" stroke="#fff" stroke-opacity=".7" stroke-width="7" fill="none" stroke-linecap="round"/></g><g transform="translate(286 344) rotate(60)"><circle r="42" fill="#8E1840"/><path d="M4 -38C-12 -18 -14 14 -2 36" stroke="#4A0A20" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>
+        </g>
+      </svg>
+      <p class="act js-only"><button type="button" class="btn" id="wait">再等一年</button><output class="say" id="wait-say" for="wait"></output></p>
+    </div>
+    <div class="copy">
+      <h2 id="h-shiso" class="tilt">紫蘇梅，<br>最少等 4 年。</h2>
+      <p>八分熟的梅子先用鹽漬兩個星期左右，再加糖醃。梅胚放滿 4 年以上，才配上契作農戶種的紫蘇葉。</p>
+      <p>打開直接吃，拌龍鬚菜，或是整顆丟下去燉雞湯。</p>
+      <div class="real"><img src="img/zisumei.webp" width="163" height="245" loading="lazy" decoding="async" alt="紫蘇梅，玻璃罐、牛皮紙封口，紫色標籤"><p><span><span class="nb">菜單上的 2 號，</span><span class="nb">在罐裝那一區</span></span><a href="#m-jar">回菜單看定價</a><a href="tel:+88676882225">打給農場</a></p></div>
+      <dl class="tag"><div><dt>品名</dt><dd>紫蘇梅</dd></div><div><dt>規格</dt><dd>650 公克一罐</dd></div><div><dt>原料</dt><dd>八分熟梅果、紫蘇、糖、鹽</dd></div><div><dt>添加</dt><dd>不添加色素、香料、防腐劑</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="band syrup" id="syrup" aria-labelledby="h-syrup">
+  <svg class="ripe" viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="420" r="370" fill="#FFD23F"/><path d="M400 790A370 370 0 0 1 60 275C150 330 210 420 250 520C280 600 330 700 470 783C447 788 424 790 400 790Z" fill="#FF6A3D"/><path d="M412 66C270 190 250 520 372 770" fill="none" stroke="#B5450F" stroke-opacity=".55" stroke-width="16" stroke-linecap="round"/><path d="M412 78C410 50 424 24 452 4" fill="none" stroke="#3A0F2B" stroke-width="26" stroke-linecap="round"/><path d="M440 34C500 -50 640 -40 700 44C620 100 510 100 440 34Z" fill="#4F8A1C"/><path d="M440 34C530 20 610 24 700 44" fill="none" stroke="#B7D433" stroke-width="8" stroke-linecap="round"/><path d="M600 196C660 250 694 320 700 396" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/><path d="M700 462V470" stroke="#fff" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="h-syrup" class="tilt">梅漿，<br><span class="nb">等梅子</span><span class="nb">自己黃。</span></h2>
+      <p>脆梅和梅精用的是青梅，這一批留在樹上，變黃才採。去籽留肉，打成果漿再熬。</p>
+      <p>寶來種的是胭脂梅和二青種，顆粒小，賣相比不上南投的大青種。熟了以後果香很濃，六龜區農會形容熟梅帶水蜜桃、蘋果、百香果的香氣。</p>
+      <p class="act"><a class="btn" href="#mix">回上面再調一杯</a></p>
+      <div class="real"><img src="img/meijiang.webp" width="162" height="333" loading="lazy" decoding="async" alt="梅漿，玻璃瓶，旁邊是長紙盒"><p><span><span class="nb">菜單上的 5 號，</span><span class="nb">在瓶裝那一區</span></span><a href="#m-bot">回菜單看定價</a><a href="tel:+88676882225">打給農場</a></p></div>
+      <dl class="tag"><div><dt>品名</dt><dd>梅漿</dd></div><div><dt>規格</dt><dd>600 毫升一瓶</dd></div><div><dt>原料</dt><dd>黃熟梅</dd></div><div><dt>喝法</dt><dd><span class="nb">加水稀釋 6 到 10 倍，</span><span class="nb">冷熱都可以</span></dd></div><div><dt>保存</dt><dd>開封後冷藏，三個月內喝完</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="band oem" id="oem" aria-labelledby="h-oem">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="h-oem" class="tilt"><span class="nb">想做自己的</span><br><span class="nb">梅子品牌？</span></h2>
+      <p class="lead">龍山農場以梅子加工代工為主，同時做自己的品牌。<span class="nb">想找農場代工，</span><span class="nb">先打電話來談。</span></p>
+      <p>農場過去也把黃梅原料供應給蜜餞廠和飲料業者。<span class="nb">七彩湖生技在燕巢，</span>工廠登記類別是食品製造業，<span class="nb">稅籍行業是</span><span class="nb">「其他非酒精飲料製造」。</span></p>
+      <p class="js-only namebox"><label for="brandname">先打上你的品牌名，看貼在杯子上的樣子</label><input id="brandname" type="text" maxlength="10" autocomplete="off" placeholder="你的品牌名"></p>
+      <p class="act two"><a class="btn" href="tel:+88676882225">打給農場 <span class="nb">07-688-2225</span></a><a class="btn alt" href="tel:+88676141161">打給工廠 <span class="nb">07-614-1161</span></a></p>
+    </div>
+    <div class="togo">
+      <svg viewBox="0 0 420 640" aria-hidden="true">
+        <path d="M250 250L306 8" stroke="#C2185B" stroke-width="40" stroke-linecap="round"/><path d="M264 190L273 151M284 104L293 65" stroke="#FF8DB5" stroke-width="40"/>
+        <path d="M44 160H376L340 592C338 616 324 630 300 630H120C96 630 82 616 80 592Z" fill="#fff" fill-opacity=".7"/>
+        <path d="M66 214H354L322 588C320 604 312 612 296 612H124C108 612 100 604 98 588Z" fill="#FFB21F"/>
+        <path d="M66 214H354L351 244C300 268 262 228 210 244C158 260 116 226 69 246Z" fill="#FFDD78"/>
+        <g fill="#fff"><rect x="104" y="196" width="76" height="76" rx="17" transform="rotate(-12 142 234)" fill-opacity=".8"/><rect x="196" y="206" width="72" height="72" rx="17" transform="rotate(16 232 242)" fill-opacity=".65"/><rect x="270" y="192" width="70" height="70" rx="17" transform="rotate(-6 305 227)" fill-opacity=".8"/></g>
+        <path d="M28 134H392C400 134 404 138 404 146V158C404 166 400 170 392 170H28C20 170 16 166 16 158V146C16 138 20 134 28 134Z" fill="#C2185B"/>
+        <path d="M80 200L108 570" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <dl class="tag cup-tag"><div class="bn"><dt class="vh">品牌</dt><dd id="brand-out">你的品牌名</dd></div><div><dt>數量</dt><dd>來電談</dd></div><div><dt>包裝</dt><dd>來電談</dd></div><div><dt>交期</dt><dd>來電談</dd></div><div><dt>檢驗文件</dt><dd>來電談</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="band story" id="story" aria-labelledby="h-story">
+  <div class="wrap">
+    <h2 id="h-story" class="tilt"><span class="ln"><span class="nb">吳家在寶來</span><span class="nb">做梅子，</span></span><span class="ln"><span class="nb">梅園沖走一片，</span></span><span class="ln"><span class="nb">又做回來。</span></span></h2>
+    <ol class="years">
+      <li><b>1961 以前</b><p>吳家從臺南將軍搬到寶來。</p></li>
+      <li><b>1970 年代</b><p>父親吳同義在山區推廣種梅，也把梅子醃起來賣。早年外銷日本。</p></li>
+      <li><b>1992</b><p>吳崇富從台北回來。他大學念印刷、當過登山社社長，退伍後在台北做廣告。回家後成立寶來第一家梅子加工廠，就是龍山農場。種自己的梅，也收附近梅農的梅，很多是布農族人。</p></li>
+      <li><b>2001</b><p>寶來發展觀光，他在自家梅園裡開了溫泉旅館。</p></li>
+      <li class="big"><b><span class="nb">2009</span> <span class="nb">8 月 8 日</span></b><p>莫拉克風災。開幕三個月的森林 Villa 沖走了，酒莊也沖走了，梅樹林流失十餘公頃。旅館劃進土石流危險地帶，不能復業。員工都平安。</p></li>
+      <li><b>災後</b><p>他回到老本行，換新的做法，把梅子加工重新做一次。</p></li>
+      <li><b>2010</b><p>七彩湖生技在燕巢設立，同一年工廠登記核准。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact"><span class="nb">買梅子、</span><span class="nb">談代工，</span><span class="nb">都打電話。</span></h2>
+  <div class="half farm" id="farm">
+    <h3>龍山農場</h3>
+    <p class="where">山上。六龜寶來，南橫公路旁，荖濃溪邊的村子。種梅、向附近梅農收梅、做梅子。<span class="nb">菜單上的東西，</span><span class="nb">都打這支電話訂。</span></p>
+    <p><a class="btn" href="tel:+88676882225">打給農場 <span class="nb">07-688-2225</span></a></p>
+    <address>高雄市六龜區寶來里中正路140之8號<br>去之前請先來電</address>
+    <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E5%85%AD%E9%BE%9C%E5%8D%80%E5%AF%B6%E4%BE%86%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF140%E4%B9%8B8%E8%99%9F" target="_blank" rel="noopener">開農場的地圖</a><a href="https://www.facebook.com/jzz5983d/" target="_blank" rel="noopener">看農場的臉書</a></p>
+  </div>
+  <div class="half factory" id="factory">
+    <h3>七彩湖生技</h3>
+    <p class="where">山下。燕巢的工廠，登記做食品和飲料，登記狀態「生產中」。<span class="nb">2016 年登記為出進口廠商。</span></p>
+    <p><a class="btn" href="tel:+88676141161">打給工廠 <span class="nb">07-614-1161</span></a></p>
+    <address>高雄市燕巢區安招里安林一街5號</address>
+    <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E7%87%95%E5%B7%A2%E5%8D%80%E5%AE%89%E6%8B%9B%E9%87%8C%E5%AE%89%E6%9E%97%E4%B8%80%E8%A1%975%E8%99%9F" target="_blank" rel="noopener">開工廠的地圖</a></p>
+    <p class="reg">七彩湖生技有限公司<br>CHITSAIHU BIOTECH CO., LTD.<br>統一編號 25163114<br>食品業者登錄字號 <span class="nb">E-125163114-00001-6</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>龍山農場、七彩湖生技</p>
+  <p><a href="#menu">菜單和定價</a></p>
+  <p><a href="#mix">回到杯子</a></p>
+</footer>
+
+<script src="main.js"></script>
+<script src="../shared/switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# 內部筆記，不上傳
+/HANDOFF.md
+/待確認資料.md
+
+# 工作資料夾只上傳工具、做圖程式、商品照、影片
+/_work/*
+!/_work/tools/
+!/_work/generators/
+!/_work/catalog/
+!/_work/video/
+/_work/video/_ref/
+/_work/video/node_modules/
+/_work/video/*/renders/
+/_work/video/提案-*.json
+/_work/video/腳本.md
+/_work/tools/webshot.py
+
+__pycache__/
+.DS_Store
+Thumbs.db

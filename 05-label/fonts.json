@@ -1,0 +1,17 @@
+[
+ {
+  "family": "Lubrifont",
+  "src": "WDXLLubrifontTC",
+  "weight": 400
+ },
+ {
+  "family": "Sans",
+  "src": "NotoSansTC",
+  "weight": 500
+ },
+ {
+  "family": "Sans",
+  "src": "NotoSansTC",
+  "weight": 800
+ }
+]

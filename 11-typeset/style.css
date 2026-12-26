@@ -1,0 +1,312 @@
+/* 11 梅子排字
+   --t 是盤子的邊長，--c 是一格（一顆梅子），盤子橫直都是 23 格。
+   盤子上的規矩：一列數字高 7 格，列距 8 格，三列剛好排完電話。直排的字一個字佔一格，一行最多七個字。
+   盤子上的字全部用 --c 算大小，才會跟梅子對齊。 */
+:root {
+  --su: #3b1c3a;        /* 紫蘇紫 */
+  --rice: #f6efe4;      /* 米白 */
+  --soft: #d5c3d1;      /* 次要文字 */
+  --rule: #6f4c6d;      /* 細線 */
+  --ume: #c6da5a;       /* 青梅綠，只給打電話用 */
+  --ink: #1d1424;
+  --lead: "Lead", "Noto Serif TC", "PMingLiU", serif;
+  --hei: "Hei", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --pad: 12px;
+  --t: min(100vw - 2 * var(--pad), 620px);
+  --c: calc(var(--t) / 23);
+  --strip: 92px;        /* 手機往下捲以後，盤子留在上面的高度 */
+  --bar: 68px;          /* 固定在上面的打電話那一條 */
+  --gap: 68px;          /* 段落間距 */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--su); -webkit-text-size-adjust: 100%; scroll-padding-top: var(--bar); }
+.js { scroll-padding-top: calc(var(--strip) + var(--bar)); }      /* 往回按 Tab，焦點不會躲在固定列底下 */
+body { margin: 0; background: var(--su); color: var(--rice); font: 500 17px/1.75 var(--hei); }
+h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+b, strong, em, address, i { font-style: normal; font-weight: inherit; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--rice); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 9; background: var(--rice); color: var(--ink); padding: 12px 18px; }
+.skip:focus { left: 12px; top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nw { display: inline-block; }
+.a4 { display: none; }
+
+/* ---------- 盤子 ---------- */
+.stick { position: sticky; top: calc(-1 * var(--pad) - var(--t)); z-index: 3; background: var(--su); padding: var(--pad) var(--pad) 0; }
+.js .stick { transition: top .28s ease-out; }
+.js .stick.open { top: calc(var(--strip) - var(--pad) - var(--t)); }
+.tray { position: relative; width: var(--t); height: var(--t); }
+.tray canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.dial { position: absolute; inset: 0; display: block; }
+.still { width: 100%; height: 100%; display: block; }
+.js .still { visibility: hidden; }
+.mast { position: absolute; left: calc(12 * var(--c)); right: 0; top: 0; display: flex; justify-content: space-between; pointer-events: none; }
+.mast h1 { font: 400 calc(3.5 * var(--c))/1 var(--lead); }
+.mast h1 span { display: block; }
+.mast p, .why { writing-mode: vertical-rl; font: 400 calc(1.02 * var(--c))/1.65 var(--lead); }
+.mast p span, .why span { display: block; white-space: nowrap; }
+.why { position: absolute; right: 0; top: calc(8 * var(--c)); pointer-events: none; }
+.why i, .cap .v i { text-combine-upright: all; }
+.mast, .why { transition: opacity .2s .25s; }
+.off { opacity: 0; visibility: hidden; transition: none; }
+
+/* 盤子上的說明。main.js 依照段落換內容 */
+.cap { position: absolute; inset: 0; pointer-events: none; font: 400 calc(1.3 * var(--c))/1.55 var(--lead); }
+.cap > * { position: absolute; animation: show .2s .25s both; }      /* 等梅子滾得差不多了，字再出來 */
+.cap.quick > * { animation: none; }                                   /* 客人自己點的，馬上出來 */
+@keyframes show { from { opacity: 0; } }
+.cap a, .cap button { pointer-events: auto; }
+.cap .u { line-height: 1; white-space: nowrap; }                      /* 號、元、天、年：小字，跟數字底線對齊 */
+.cap .l span { display: block; white-space: nowrap; }
+.cap .v { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; line-height: 1.45; }
+.cap .v span { display: block; }
+.cap .nm { line-height: 1; }
+.cap img { width: auto; height: auto; }
+.cap .fine { font: 500 max(13px, .56 * var(--c))/1.6 var(--hei); color: var(--soft); }
+.cap .foot { left: 0; right: 0; }
+.cap .foot p { font-size: calc(1.14 * var(--c)); line-height: 1.3; white-space: nowrap; }
+.cap .foot div { display: flex; gap: 14px; margin-top: calc(.12 * var(--c)); }
+.cap .go2 { display: inline-flex; align-items: center; min-height: 44px; font: 500 16px/1 var(--hei); color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- 打電話 ---------- */
+.call { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 52px; background: var(--ume); color: var(--ink); font: 700 19px/1.2 var(--hei); text-decoration: none; white-space: nowrap; }
+.call b { font-weight: 700; font-size: 1.1em; font-variant-numeric: tabular-nums; }
+.call:hover { background: #d7e97a; }
+.call.line { background: none; color: var(--rice); border: 2px solid var(--ume); }
+.call.line:hover { background: #54304f; }
+.callbar { display: flex; gap: 8px; padding: 8px 0; background: var(--su); }
+.callbar .call { flex: 1; }
+.callbar .fac { display: none; }
+.up { flex: 0 0 62px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--rice); font-weight: 700; text-decoration: none; }
+.up:hover { background: var(--rice); color: var(--ink); }
+/* 工廠那一段：梅子排的是工廠電話，下面就並排兩顆，才不會按錯 */
+.two-tel .call { display: flex; flex-direction: column; gap: 0; font-size: 15px; }
+.two-tel .call b { font-size: 18px; }
+.two-tel .farm { background: none; color: var(--rice); border: 2px solid var(--ume); }
+.two-tel .up { display: none; }
+
+/* ---------- 右邊的字 ---------- */
+.copy { padding: 0 var(--pad) 96px; }
+.go { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); font-size: 16px; }
+.go a { min-height: 44px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.go a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.go .w { display: none; }
+section, article, .shelf { scroll-margin-top: 24px; }
+.js #order, .js #oem, .js #recite { scroll-margin-top: calc(24px - var(--strip)); }     /* 這三段手機上面只留電話那一條 */
+.cards li { scroll-margin-top: 16px; }
+p { text-wrap: pretty; }
+h2 { font: 400 33px/1.3 var(--lead); margin-bottom: 12px; }
+h3 { font: 400 26px/1.35 var(--lead); }
+.copy section + section { margin-top: var(--gap); }
+.copy section > p + p, .copy section > div > p + p { margin-top: .8em; }
+.small { font-size: 15px; color: var(--soft); line-height: 1.7; }
+
+.list { padding-top: 14px; }
+.lead { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+.list h2 { font-size: 29px; margin: 0; }
+.hint { font-size: 15px; line-height: 1.6; color: var(--soft); }
+.lead + .hint { margin-bottom: 8px; }
+.js .no-js, html:not(.js) .on-js { display: none; }
+.prices { columns: 2; column-gap: 20px; border-top: 1px solid var(--rule); }
+.prices li { break-inside: avoid; }
+.prices a { display: flex; align-items: center; min-height: 46px; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 17px; line-height: 1.2; }
+.prices b { flex: 0 0 1.72em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.prices span { flex: 1; white-space: nowrap; }
+.prices i { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .prices a:hover { background: #54304f; } }
+.prices a[aria-current] { background: var(--rice); color: var(--ink); box-shadow: -6px 0 var(--rice), 6px 0 var(--rice); }
+.keep { margin-top: 18px; }
+.keep a { display: flex; align-items: center; justify-content: center; min-height: 52px; border: 2px solid var(--rice); font: 700 18px/1.2 var(--hei); text-decoration: none; }
+.keep a:hover { background: var(--rice); color: var(--ink); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 22px; font-size: 15px; line-height: 1.6; }
+.two h3 { font-size: 23px; }
+.two a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; }
+
+/* 照片：照包裝分四排 */
+.goods h3 { margin-top: 30px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.goods small { margin-left: .6em; font: 500 15px/1.5 var(--hei); color: var(--soft); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; margin-top: 18px; }
+.cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards li { position: relative; display: flex; flex-direction: column; }
+.cards img { width: 100%; height: 138px; object-fit: contain; object-position: center bottom; margin-bottom: 8px; display: block; }
+.cards.four img { height: 160px; }
+.cards h4 { font: 700 17px/1.3 var(--hei); }
+.cards h4 b { display: block; font: 400 27px/1.1 var(--lead); }
+.cards h4 span { white-space: nowrap; }
+.cards h4 button { all: unset; cursor: pointer; display: block; }
+.cards h4 button::after { content: ""; position: absolute; inset: -6px; }
+.cards h4 button:focus-visible::after { outline: 3px solid var(--rice); }
+.cards li.on::before { content: ""; position: absolute; inset: -6px; border: 2px solid var(--rice); pointer-events: none; }
+.cards p { font-size: 16px; line-height: 1.55; }
+.cards strong { font-weight: 700; }
+.cards .pack { font-size: 14px; color: var(--soft); }
+.cards .rest { grid-column: span 2; justify-content: flex-end; }
+
+.how article { margin-top: 32px; }
+.hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; margin-bottom: 4px; }
+.how article h3 { font-size: 28px; }
+.meta { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--soft); }
+.meta span { display: inline-block; margin-right: .8em; }
+.hd a { display: inline-flex; min-height: 44px; align-items: center; font-size: 15px; }
+.family p { font: 400 19px/1.85 var(--lead); }
+.family div { margin-top: .8em; }
+.family .small { font: 500 15px/1.7 var(--hei); }
+
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 16px 0; padding: 12px 0; border: solid var(--rule); border-width: 1px 0; font-size: 16px; line-height: 1.6; }
+dt { color: var(--soft); }
+
+.digits { margin-bottom: 14px; border-top: 1px solid var(--rule); }
+.digits li { display: grid; grid-template-columns: 54px 1fr; align-items: center; min-height: 52px; padding: 5px 0; border-bottom: 1px solid var(--rule); line-height: 1.45; cursor: default; }
+.digits b { font: 400 34px/1 var(--lead); }
+.digits li.on { background: #54304f; }
+.recite p a { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* ---------- 手機：捲下去以後的那一條 ---------- */
+.strip .cap { font-size: 16px; line-height: 1.4; }
+.strip .cap .nm b { display: block; font-size: 24px; font-weight: 400; line-height: 1.15; white-space: nowrap; }
+.strip .cap .nm b.long { font-size: 20px; }
+.strip .cap .nm i { display: block; margin-top: 4px; font: 700 15px/1.2 var(--hei); white-space: nowrap; }
+.strip .cap .nm i strong { font-size: 19px; }
+.strip .cap .nm span { display: block; margin-top: 4px; font: 500 14px/1.2 var(--hei); white-space: nowrap; }
+.strip .cap .who { font: 500 15px/1 var(--hei); }
+@media (max-width: 899px) {      /* 最後一段至少一個畫面高，按「背電話」標題才捲得到上面 */
+  .copy { padding-bottom: 0; }
+  .recite { min-height: calc(100vh - var(--bar) - 24px); }
+}
+@media (max-width: 379px) {      /* 最窄的手機，16 號六個字也要排成一行 */
+  .cards h4 { font-size: 16px; }
+  .cards { column-gap: 10px; }
+  .how article h3 { font-size: 26px; }
+  .prices { column-gap: 14px; }
+  .prices a { font-size: 16px; }
+}
+@media (max-width: 339px) {
+  .prices a { font-size: 15px; }
+  .prices a[data-n="16"] span { letter-spacing: -.06em; }
+  .cards h4 { font-size: 15px; letter-spacing: -.03em; }
+  .cards p { font-size: 15px; }
+  h2 { font-size: 30px; }
+  .call { font-size: 17px; }
+  .goods small { display: block; margin-left: 0; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  :root { --pad: 28px; }
+  .copy p { max-width: 44em; }
+  .prices { column-gap: 40px; }
+  .cards { gap: 28px 24px; }
+  .cards.four, .cards.jars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cards .rest { grid-column: auto; }
+  .cards img { height: 160px; }
+  .cards.four img { height: 190px; }
+  .digits { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+}
+
+/* ---------- 電腦：左邊是盤子，右邊是字 ---------- */
+@media (min-width: 900px) {
+  :root { --side: 32px; --mid: 32px; --top: 36px; --right: 400px; --gap: 64px; --bar: 146px; --strip: 0px;
+    --t: min(100vh - 2 * var(--top), 100vw - 2 * var(--side) - var(--mid) - var(--right)); }
+  .press { display: grid; grid-template-columns: var(--t) minmax(0, 1fr); column-gap: var(--mid); padding: 0 var(--side); }
+  .stick { display: contents; }
+  .tray { grid-area: 1 / 1; position: sticky; top: var(--top); margin: var(--top) 0; z-index: 1; }
+  .callbar { grid-area: 1 / 2; align-self: start; position: sticky; top: 0; z-index: 3; padding: var(--top) 0 0; max-width: 660px; }
+  .callbar .call { min-height: 64px; font-size: 22px; }
+  .up, .go .m { display: none; }
+  .mast p, .why { font-size: calc(.92 * var(--c)); line-height: 1.75; }
+  .copy { grid-area: 1 / 2; padding: calc(var(--top) + 64px) 0 20px; max-width: 660px; }
+  .callbar, .go { box-shadow: -20px 0 var(--su); }      /* 標題旁邊那條線捲上去時要蓋住 */
+  .go { position: sticky; top: calc(var(--top) + 64px); z-index: 2; display: flex; background: var(--su); border-top: 0; border-bottom: 1px solid var(--rule); }
+  .go a, .go .w { flex: auto; display: flex; min-height: 46px; border: 0; }
+  .go [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  section, article, .shelf, .js #order, .js #oem, .js #recite { scroll-margin-top: 28px; }
+  .list { padding-top: 10px; }
+  .prices { column-gap: 24px; }
+  .prices a { min-height: 44px; }
+  .keep { margin-top: 14px; }
+  .two { margin-top: 14px; }      /* 1440x900 時工廠電話要在右下角切換列的上面 */
+  .cards { gap: 24px 16px; }
+  .cards.four, .cards.jars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cards .rest { grid-column: auto; }
+  .cards h4 { font-size: 16px; }
+  .cards p { font-size: 15px; }
+  .cards img, .cards.four img { height: 150px; }
+  .cards.jars img { height: 116px; }
+  .cards h4 b { display: inline; margin-right: .3em; font-size: 1.3em; }
+  .goods h3 { margin-top: 24px; }
+  .digits { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; font-size: 16px; }
+  .digits li { grid-template-columns: 42px 1fr; min-height: 58px; }
+  /* 正在看哪一段，標題旁邊就有一條線 */
+  .js [data-set] { position: relative; }
+  .js .now > h2::before, .js .now > h3::before, .js .now > .hd::before { content: ""; position: absolute; left: -16px; width: 4px; height: 1.25em; background: var(--rice); }
+  .js .list.now > h2::before { content: none; }
+}
+@media (min-width: 1024px) {
+  .cap .go2 { border: 1px solid var(--rice); background: var(--su); padding: 0 16px; text-decoration: none; }
+  .cap .go2:hover { background: var(--rice); color: var(--ink); }
+}
+@media (min-width: 1200px) {
+  :root { --side: 48px; --mid: clamp(40px, 4vw, 84px); --right: 440px; }
+  body { font-size: 18px; }
+  h2 { font-size: 38px; }
+  .list h2 { font-size: 29px; }
+  .how article h3 { font-size: 30px; }
+  .prices { column-gap: 28px; }
+  .prices a { font-size: 18px; }
+  .meta, .small { font-size: 16px; }
+  .cards p { font-size: 16px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {      /* 小筆電：兩個地址也要在第一屏，存圖片往下挪 */
+  :root { --top: 24px; --bar: 120px; }
+  .callbar .call { min-height: 52px; font-size: 20px; }
+  .copy { padding-top: calc(var(--top) + 52px); }
+  .go { top: calc(var(--top) + 52px); }
+  .go a, .go .w { min-height: 44px; }
+  .list { display: flex; flex-direction: column; padding-top: 6px; }
+  .list h2 { font-size: 26px; }
+  .lead + .hint { margin-bottom: 4px; }
+  .prices a { min-height: 40px; }
+  .two { margin-top: 10px; }
+  .keep { order: 2; margin: 8px 170px 0 0; }
+}
+@media (min-width: 1700px) {
+  :root { --right: 640px; --gap: 110px; }
+  body { font-size: 20px; }
+  .press { grid-template-columns: var(--t) minmax(0, 720px); justify-content: center; }
+  .copy, .callbar { max-width: none; }
+  .go { font-size: 18px; }
+  h2 { font-size: 44px; }
+  .list h2 { font-size: 34px; }
+  .goods h3 { font-size: 30px; }
+  .how article h3 { font-size: 34px; }
+  .prices { column-gap: 40px; }
+  .prices a { font-size: 21px; min-height: 52px; }
+  .hint, .small, .meta, .goods small { font-size: 17px; }
+  .cards { gap: 32px 28px; }
+  .cards h4 { font-size: 19px; }
+  .cards h4 b { font-size: 32px; }
+  .cards p, .cards .pack { font-size: 17px; }
+  .cards img, .cards.four img { height: 190px; }
+  .cards.jars img { height: 160px; }
+  dl { font-size: 18px; }
+  .two { font-size: 17px; margin-top: 30px; }
+  .digits { font-size: 18px; }
+  .family p { font-size: 22px; }
+  .family .small { font-size: 17px; }
+}
+/* 橫著拿的手機太矮，盤子不要黏著 */
+@media (max-height: 480px) and (max-width: 899px) {
+  .js .stick.open { top: calc(-1 * var(--pad) - var(--t)); }
+  .js { scroll-padding-top: var(--bar); }
+  .js #order, .js #oem, .js #recite { scroll-margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  body > *:not(.a4) { display: none !important; }
+  html, body { background: #fff; }
+  .a4 { display: block; width: 100%; height: 296mm; object-fit: contain; }
+}
