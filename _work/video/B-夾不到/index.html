@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>夾不到，用打的</title>
+<style>
+@font-face{font-family:"Round9";src:url("assets/fonts/round.woff2") format("woff2");font-weight:900}
+@font-face{font-family:"Round6";src:url("assets/fonts/round600.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Barlow9";src:url("assets/fonts/barlow.woff2") format("woff2");font-weight:600}
+html,body{margin:0;background:#f9b512}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Round9",sans-serif;font-weight:900;color:#fff3d9}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
+.t{position:absolute;z-index:3;margin:0;white-space:nowrap}
+.name{left:120px;top:962px;width:768px;height:226px;display:flex;align-items:center;justify-content:center;font-size:214px;line-height:1;letter-spacing:.01em}
+.name.w4{font-size:188px}.name.w6{font-size:126px;letter-spacing:.005em}
+.name span{display:block}
+#seven{left:120px;top:956px;width:768px;text-align:center}
+#seven b{display:block;font-weight:900;font-size:114px;line-height:1.06;letter-spacing:.02em}
+#seven p{margin:0;display:flex;justify-content:center;gap:26px;font-size:53px;line-height:59px;color:#e0aab0}
+#seven i{font-style:normal;display:block}
+/* 鏡頭湊近紫蘇梅汁那一段沒有店名，免得疊在盒子上 */
+.brand{left:120px;top:292px;font-size:58px;line-height:1.1;color:#76102f;letter-spacing:.04em}
+#note{left:120px;top:1211px;width:768px;text-align:center;font-family:"Round6",sans-serif;font-weight:600;font-size:30px;line-height:36px;letter-spacing:.03em;color:#d29aa2}
+#all{left:120px;top:942px;width:768px;text-align:center;font-size:128px;line-height:1.01}
+#pun{left:120px;top:296px;font-size:142px;line-height:1.1;color:#76102f}
+#farm{left:120px;top:876px;height:140px;display:flex;align-items:center;gap:20px;font-size:148px;line-height:1;letter-spacing:.005em}
+#farm small{font-size:62px;line-height:68px;font-weight:900;color:#ffd152}
+#tel{left:120px;top:1004px;font-family:"Barlow9",sans-serif;font-weight:600;font-size:170px;line-height:1.1;font-feature-settings:"tnum" 0}
+#cta{left:120px;top:1173px;font-size:66px;line-height:70px;letter-spacing:.02em;color:#ffd152}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+  <canvas id="stage" width="1080" height="1920" data-layout-ignore></canvas>
+
+  <audio id="sound" src="assets/sound.wav" data-start="0" data-duration="20" data-track-index="7" data-volume="1"></audio>
+
+  <div id="brand" class="t clip brand" data-start="0.0000" data-duration="6.8233" data-track-index="1">龍山農場</div>
+  <div id="brand2" class="t clip brand" data-start="10.0667" data-duration="4.2567" data-track-index="1">龍山農場</div>
+  <div id="note" class="t clip" data-start="0.0000" data-duration="15.8467" data-track-index="2">照片僅供參考，包裝以實物為準</div>
+
+  <div id="n1" class="t clip name" data-start="0.0000" data-duration="2.1233" data-track-index="3"><span>脆梅</span></div>
+  <div id="n2" class="t clip name" data-start="2.1333" data-duration="1.4567" data-track-index="3"><span>紫蘇梅</span></div>
+  <div id="n3" class="t clip name" data-start="3.6000" data-duration="0.8233" data-track-index="3"><span>蜜梅</span></div>
+  <div id="n4" class="t clip name" data-start="4.4333" data-duration="0.8233" data-track-index="3"><span>梅精</span></div>
+  <div id="n5" class="t clip name" data-start="5.2667" data-duration="0.7900" data-track-index="3"><span>梅漿</span></div>
+  <div id="n6" class="t clip name" data-start="6.0667" data-duration="0.7567" data-track-index="3"><span>梅醋</span></div>
+  <div id="n7" class="t clip name w4" data-start="6.8333" data-duration="1.0233" data-track-index="3"><span>紫蘇梅汁</span></div>
+  <div id="seven" class="t clip" data-start="7.8667" data-duration="2.1900" data-track-index="3">
+    <b>還有七樣</b>
+    <p><i>梅子粉</i><i>綠茶梅</i><i>烏龍茶梅</i><i>鳳梨梅</i></p>
+    <p><i>甜菊梅</i><i>Q梅</i><i>化應子</i></p>
+  </div>
+  <div id="n15" class="t clip name" data-start="10.0667" data-duration="0.7233" data-track-index="3"><span>薑片</span></div>
+  <div id="n16" class="t clip name w6" data-start="10.8000" data-duration="1.0900" data-track-index="3"><span>冷凍乾燥蓮霧</span></div>
+  <div id="n17" class="t clip name w4" data-start="12.1000" data-duration="0.8900" data-track-index="3"><span>百香の心</span></div>
+  <div id="all" class="t clip" data-start="13.0333" data-duration="1.4567" data-track-index="3">17 樣，<br>全沒夾到。</div>
+
+  <div id="pun" class="t clip" data-start="14.6333" data-duration="5.3667" data-track-index="4"><span id="pun1">夾不到，</span><br><span id="pun2">用打的。</span></div>
+  <div id="farm" class="t clip" data-start="15.9333" data-duration="4.0667" data-track-index="5"><small>高雄<br>寶來</small>龍山農場</div>
+  <div id="tel" class="t clip" data-start="15.9333" data-duration="4.0667" data-track-index="6">07-688-2225</div>
+  <div id="cta" class="t clip" data-start="16.2667" data-duration="3.7333" data-track-index="8">要哪幾樣，打來訂。</div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/acting.js"></script>
+<script>
+(async()=>{
+  const ctx=document.getElementById('stage').getContext('2d');
+  await ACT.load();
+  const tl=gsap.timeline({paused:true}), F=f=>f/30;
+  const clock={p:0};
+  tl.to(clock,{p:1,duration:20,ease:'none',onUpdate:()=>ACT.draw(ctx,tl.time())},0);
+  // 品名跟著轉盤從右邊推進來，5 格到位後完全不動。位移小，不會衝出安全區
+  [['n2',ACT.S.紫蘇梅,60],['n3',ACT.S.蜜梅,90],['n4',ACT.S.梅精,90],['n5',ACT.S.梅漿,90],['n6',ACT.S.梅醋,90],['n7',ACT.S.紫蘇梅汁,9],['n15',ACT.S.薑片,90],['n16',ACT.S.蓮霧,9],['n17',ACT.S.百香+8,9]].forEach(([id,f,dx])=>
+    tl.fromTo(`#${id} span`,{x:dx},{x:0,duration:F(5),ease:'back.out(1.5)'},F(f)));
+  // 七罐：名字一開始就都在，敲到哪一罐，哪個名字就亮一下
+  document.querySelectorAll('#seven i').forEach((el,i)=>{ const h=F(ACT.HIT[i]); tl.set(el,{color:'#ffd152'},h); tl.fromTo(el,{y:0},{y:-9,duration:F(2),ease:'power2.out',immediateRender:false},h); tl.to(el,{y:0,duration:F(4),ease:'power2.in'},h+F(2)); tl.set(el,{color:'#fff3d9'},h+F(7)); });
+  // 電話露出來先停一拍，「用打的。」再出現
+  tl.set('#pun2',{opacity:0},0); tl.set('#pun2',{opacity:1},F(ACT.FLIP+10)); tl.fromTo('#pun2',{display:'inline-block',y:16},{y:0,duration:F(5),ease:'back.out(2)'},F(ACT.FLIP+10));
+  ACT.draw(ctx,0);
+  window.__timelines=window.__timelines||{}; window.__timelines["main"]=tl; window.__ready=true;
+})();
+</script>
+</body>
+</html>

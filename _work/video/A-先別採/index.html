@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>先別採｜龍山農場</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Song9";src:url("assets/fonts/serif-900.woff2") format("woff2");font-weight:900}
+@font-face{font-family:"Song7";src:url("assets/fonts/serif-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Hei5";src:url("assets/fonts/sans-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Num6";src:url("assets/fonts/barlow-600.woff2") format("woff2");font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#E6ECD5;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1}
+.shot{position:absolute;inset:0;z-index:5}
+.col{position:absolute;writing-mode:vertical-rl;font-family:"Song9";font-weight:900;line-height:1;white-space:nowrap;color:#2F3A22}
+.col b{display:inline-block;font-weight:900;width:1em;height:1em;text-align:center}
+/* 右行（什麼時候採）：116px，每格 122 */
+.r{left:772px;top:294px;font-size:116px}
+.r b{height:122px}
+/* 左行（做什麼）：200px，晚 7 格出現 */
+.l{left:552px;top:296px;font-size:200px}
+.l b{height:200px}
+.l.five{left:590px;font-size:160px}
+.l.five b{height:163px}
+.l.three{left:580px;font-size:180px}
+.l.three b{height:181px}
+.cai{transform-origin:50% 8%}
+.zoom{position:absolute;inset:0;transform-origin:540px 870px}
+.hero{left:258px;top:296px;font-size:280px;color:#FFFDF0;text-shadow:0 0 14px rgba(16,34,8,.55),0 4px 60px rgba(16,34,8,.80)}
+.hero b{height:283px}
+/* 第二句：直排由右往左，所以在大字左邊，跟「採」的底對齊 */
+.why{left:120px;top:586px;font-size:108px;color:#FFFDF0;text-shadow:0 0 10px rgba(16,34,8,.55),0 3px 34px rgba(16,34,8,.75)}
+.why b{height:111px}
+.sign{position:absolute;left:807px;top:914px;z-index:6;writing-mode:vertical-rl;font-family:"Song7";font-weight:700;font-size:47px;line-height:1;letter-spacing:4px}
+.small{position:absolute;right:192px;top:1210px;z-index:6;font-family:"Hei5";font-weight:500;font-size:34px;line-height:38px;color:#66614A;white-space:nowrap}
+.where{position:absolute;left:122px;top:926px;font-family:"Song9";font-weight:900;font-size:47px;line-height:51px;color:#2F3A22;letter-spacing:2px}
+.farm{position:absolute;left:236px;top:922px;font-family:"Song9";font-weight:900;font-size:106px;line-height:1;color:#2F3A22;letter-spacing:4px}
+.tel{position:absolute;left:118px;top:1022px;font-family:"Num6";font-weight:600;font-size:172px;line-height:1;color:#8F3F08;white-space:nowrap}
+.tel i{font-style:normal;display:inline-block}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.8" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="stage" width="1080" height="1920"></canvas>
+
+  <div id="shot1" class="clip shot" data-start="0" data-duration="2.15" data-track-index="1"><div class="zoom" id="zoom1"><div class="col hero" data-layout-allow-overlap><b>先</b><b>別</b><b class="cai" id="cai1">採</b></div><div class="col why" id="why" data-layout-allow-overlap><b>看</b><b>要</b><b>做</b><b>什</b><b>麼</b></div></div></div>
+  <div id="shot2" class="clip shot" data-start="2.217" data-duration="2.533" data-track-index="1"><div class="col r" data-layout-allow-overlap><b>青</b><b>的</b><b>就</b><b class="cai" id="cai2">採</b></div></div>
+  <div id="make2" class="clip shot" data-start="2.450" data-duration="2.300" data-track-index="2"><div class="col l" style="color:#2C3C1C"><b>熬</b><b>梅</b><b>精</b></div></div>
+  <div id="shot3" class="clip shot" data-start="4.750" data-duration="2.200" data-track-index="1"><div class="col r" data-layout-allow-overlap><b>熟</b><b>點</b><b>再</b><b class="cai" id="cai3">採</b></div></div>
+  <div id="make3" class="clip shot" data-start="4.983" data-duration="1.967" data-track-index="2"><div class="col l" style="color:#3E6A1C"><b>醃</b><b>脆</b><b>梅</b></div></div>
+  <div id="shot4" class="clip shot" data-start="6.950" data-duration="2.367" data-track-index="1"><div class="col r" data-layout-allow-overlap><b>清</b><b>明</b><b>後</b><b class="cai" id="cai4">採</b></div></div>
+  <div id="make4" class="clip shot" data-start="7.183" data-duration="2.133" data-track-index="2"><div class="col l" style="color:#62346E"><b>醃</b><b>紫</b><b>蘇</b><b>梅</b></div></div>
+  <div id="shot5" class="clip shot" data-start="9.317" data-duration="3.200" data-track-index="1"><div class="col r" data-layout-allow-overlap><b>黃</b><b>了</b><b>才</b><b class="cai" id="cai5">採</b></div></div>
+  <div id="make5" class="clip shot" data-start="9.550" data-duration="2.967" data-track-index="2"><div class="col l" style="color:#A04A0A"><b>煮</b><b>梅</b><b>漿</b></div></div>
+  <div id="shot6" class="clip shot" data-start="12.517" data-duration="2.067" data-track-index="1"><div class="col r" data-layout-allow-overlap><b>早</b><b>採</b><b>晚</b><b>採</b></div></div>
+  <div id="make6" class="clip shot" data-start="12.750" data-duration="1.833" data-track-index="2"><div class="col l five" style="color:#2F3A22"><b>做</b><b>的</b><b>不</b><b>一</b><b>樣</b></div></div>
+  <div id="shot7" class="clip shot" data-start="14.583" data-duration="5.217" data-track-index="1"><div class="col r" data-layout-allow-overlap><b>要</b><b>哪</b><b>一</b><b>樣</b></div></div>
+  <div id="make7" class="clip shot" data-start="14.717" data-duration="5.083" data-track-index="2"><div class="col l three" style="color:#A04A0A"><b>打</b><b>來</b><b>訂</b></div></div>
+
+  <div id="signA" class="clip sign" style="color:#FFFDF0" data-start="0" data-duration="2.017" data-track-index="3">龍山農場</div>
+  <div id="signB" class="clip sign" style="color:#2F3A22" data-start="2.217" data-duration="12.366" data-track-index="3">龍山農場</div>
+  <div id="contact" class="clip shot" data-start="14.783" data-duration="5.017" data-track-index="3"><div class="where">高雄<br>六龜</div><div class="farm">龍山農場</div><div class="tel"><i id="n1">07</i>-<i id="n2">688</i>-<i id="n3">2225</i></div></div>
+  <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="19.8" data-track-index="4" data-volume="1"></audio>
+  <div id="small" class="clip small" data-start="2.65" data-duration="17.15" data-track-index="5">照片僅供參考，包裝以實物為準</div>
+</div>
+<script src="assets/film.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+[
+ {"id":"cuimei","name":"脆梅","price":250,"pack":"玻璃罐，牛皮紙封口","main":true},
+ {"id":"zisumei","name":"紫蘇梅","price":250,"pack":"玻璃罐，牛皮紙封口","main":true},
+ {"id":"mimei","name":"蜜梅","price":250,"pack":"玻璃罐，牛皮紙封口"},
+ {"id":"meijing","name":"梅精","price":800,"pack":"圓罐，附紙盒","main":true},
+ {"id":"meijiang","name":"梅漿","price":380,"pack":"玻璃瓶，附長紙盒","main":true},
+ {"id":"meicu","name":"梅醋","price":480,"pack":"玻璃瓶，附長紙盒"},
+ {"id":"zisumeizhi","name":"紫蘇梅汁","price":200,"pack":"玻璃瓶，附長紙盒"},
+ {"id":"meizifen","name":"梅子粉","price":200,"pack":"透明罐"},
+ {"id":"lvcha","name":"綠茶梅","price":200,"pack":"透明罐"},
+ {"id":"wulong","name":"烏龍茶梅","price":200,"pack":"透明罐"},
+ {"id":"fengli","name":"鳳梨梅","price":200,"pack":"透明罐"},
+ {"id":"tianju","name":"甜菊梅","price":200,"pack":"透明罐"},
+ {"id":"qmei","name":"Q梅","price":200,"pack":"透明罐"},
+ {"id":"huayingzi","name":"化應子","price":200,"pack":"透明罐"},
+ {"id":"jiangpian","name":"薑片","note":"竹薑、老薑","price":200,"pack":"牛皮紙提袋"},
+ {"id":"lianwu","name":"冷凍乾燥蓮霧","price":250,"pack":"紙盒"},
+ {"id":"baixiang","name":"百香の心","note":"百香果乾","price":250,"pack":"夾鏈袋"}
+]

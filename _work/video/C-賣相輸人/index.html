@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<!-- 工具限制：snapshot 遇到中文資料夾名會當掉。要算圖，先把整個資料夾複製到純英文路徑再跑 hf.sh（見 build.sh） -->
+<head>
+<meta charset="utf-8">
+<title>賣相輸人</title>
+<style>
+@font-face{font-family:"Big";src:url("assets/fonts/big.woff2") format("woff2")}
+@font-face{font-family:"Hei";font-weight:900;src:url("assets/fonts/sans900.woff2") format("woff2")}
+@font-face{font-family:"Hei";font-weight:500;src:url("assets/fonts/sans500.woff2") format("woff2")}
+@font-face{font-family:"Num";src:url("assets/fonts/num.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F7EEDC}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;--ink:#1D1914;--red:#BE2517;--cream:#FBF3E1}
+.clip,.fill{position:absolute;left:0;top:0;width:1080px;height:1920px}
+/* 牆和水果箱：箱子上緣（商品站的線）固定在 y1148，所有鏡頭共用 */
+.wall{position:absolute;left:-60px;top:-60px;width:1200px;height:1200px}
+.top{position:absolute;left:-60px;top:1046px;width:1200px;height:112px}
+.crate{position:absolute;left:-60px;top:1156px;width:1200px;height:824px;background:#1C1207;overflow:hidden;isolation:isolate}
+.crate img{position:absolute;left:0;width:1200px;height:150px;display:block}
+.crate:after{content:"";position:absolute;inset:0;background:var(--t,transparent);mix-blend-mode:multiply}
+.pk{position:absolute;left:0;width:1200px;height:96px;z-index:1;box-shadow:0 12px 16px rgba(20,10,0,.55);background:
+ radial-gradient(circle at 92px 50%,rgba(30,16,4,.55) 0 8px,transparent 9px),radial-gradient(circle at 1108px 50%,rgba(30,16,4,.55) 0 8px,transparent 9px),
+ linear-gradient(rgba(255,255,255,.30) 0 6px,transparent 6px 88px,rgba(30,16,4,.35) 88px),var(--d)}
+/* 箱子上的店名：整支片都在 */
+.shop{position:absolute;left:120px;top:1163px;height:78px;width:340px;color:var(--ink);opacity:.9;filter:url(#cut)}
+.shop p{position:absolute;left:0;top:0;font-family:"Hei";font-weight:900;font-size:37px;line-height:39px;white-space:nowrap}
+.shop b{position:absolute;left:82px;top:0;font-family:"Big";font-weight:400;font-size:84px;line-height:.918;letter-spacing:.012em;white-space:nowrap}
+/* 招牌大字：每字的框剛好等於字面，底邊可以站在箱子上 */
+.ln{position:absolute;white-space:nowrap;font-family:"Big";line-height:.918;height:.918em;color:var(--ink);filter:url(#cut)}
+.ln i{display:inline-block;font-style:normal;width:.765em;height:.918em;transform-origin:50% 100%}
+.hei{position:absolute;white-space:nowrap;font-family:"Hei";font-weight:900;line-height:1;color:var(--ink)}
+.note{position:absolute;font-family:"Hei";font-weight:500;font-size:34px;line-height:1.15;letter-spacing:.02em;white-space:nowrap}
+/* 梅子分兩層：外層從底部壓扁，內層繞自己的圓心轉 */
+.pl{position:absolute;width:138px;height:138px;transform-origin:50% 100%}
+.pl .in{position:absolute;left:0;top:2px;width:138px;height:138px;transform-origin:50% 50%}
+.pl .in img{position:absolute;left:-34.5px;top:-62.1px;width:207px;height:207px;display:block}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(40,22,6,.70),rgba(40,22,6,.38) 55%,rgba(40,22,6,0))}
+.p{position:absolute}
+.p img{position:absolute;left:0;bottom:0;width:100%;display:block}
+.grain{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;background:url("assets/grain.png");opacity:.10;pointer-events:none}
+svg{position:absolute;left:0;top:0;overflow:visible}
+/* 日曆紙：一張一年 */
+#cal{position:absolute;left:530px;top:906px;width:196px;height:228px;perspective:900px}
+.pg{position:absolute;inset:0;background:linear-gradient(#C4281B 0 40px,#8E170D 40px 43px,#FFFBEF 43px);border-radius:5px;box-shadow:0 7px 12px rgba(40,16,60,.38);transform-origin:50% 0}
+.pg:before,.pg:after{content:"";position:absolute;top:11px;width:18px;height:18px;border-radius:50%;background:#4A1038}
+.pg:before{left:42px}.pg:after{right:42px}
+.pg i{position:absolute;left:0;width:100%;top:54px;text-align:center;font-style:normal;font-family:"Hei";font-weight:900;font-size:158px;line-height:1;color:#A81C10}
+.tier{position:absolute;left:-60px;width:1200px;height:92px;border-top:10px solid #DD4632;background:#A21A10}
+#t2{background:#AF2015}#t3{background:#8C130B}
+.row{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.u{position:absolute}
+.u .b{position:absolute;left:0;bottom:0;width:100%;height:100%;transform-origin:50% 100%}
+.u .b img{position:absolute;left:0;bottom:0;width:100%;display:block}
+#dim{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;background:rgba(66,24,0,.50)}
+.co{position:absolute;transform-origin:50% 100%}
+.co img{position:absolute;left:0;bottom:0;width:100%;display:block}
+.plate{position:absolute;white-space:nowrap;color:#FBF3E1;isolation:isolate}
+.plate:before{content:"";position:absolute;inset:0;z-index:-1;background:#A81C10;filter:url(#cut)}
+.tag{position:absolute;height:196px;width:324px;isolation:isolate}
+.tag:before{content:"";position:absolute;inset:0;z-index:-1;background:#FFF6E0;filter:url(#cut)}
+.tag .ln{left:20px;top:17px;font-size:178px;letter-spacing:.03em}
+/* 攤子的帆布：跺腳那一下才掉下來 */
+.hang{position:absolute;left:0;width:1080px;overflow:hidden}
+.cv{position:relative;width:1080px;transform-origin:50% 0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.9" data-width="1080" data-height="1920" data-fps="30">
+<svg width="0" height="0" aria-hidden="true"><defs>
+  <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".7"/></filter>
+  <filter id="pen" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".7"/></filter>
+</defs></svg>
+<div id="cam" class="fill">
+
+<!-- 1 賣相輸人 -->
+<section id="s1" class="clip" data-start="0" data-duration="2.2" data-track-index="0">
+  <div class="wall" style="background:#F7EEDC"></div><div class="top" style="background:#E6D9BC"></div><div class="crate" data-c="g" style="--d:#DCC89F"></div><div class="grain"></div>
+  <div class="shop"><p>高雄<br>寶來</p><b>龍山農場</b></div>
+  <p class="hei" id="s1h" style="left:122px;top:290px;font-size:90px;letter-spacing:.01em">我們寶來的梅子</p>
+  <div class="ln" style="left:120px;top:394px;font-size:408px"><i id="a1">賣</i><i id="a2">相</i></div>
+  <div class="ln" style="left:120px;top:774px;font-size:408px"><i id="a3">輸</i><i id="a4" data-layout-allow-overlap data-layout-allow-occlusion>人</i></div>
+  <div class="sh" id="s1sh" style="left:746px;top:1135px;width:150px;height:26px"></div>
+  <div class="pl" id="pl1" style="left:752px;top:1010px"><div class="in"><img src="assets/p/ugly-g.webp" alt=""></div></div>
+</section>
+
+<!-- 2 果粒也小 -->
+<section id="s2" class="clip" data-start="2.2" data-duration="1.5" data-track-index="0">
+  <div class="wall" style="background:#F7EEDC"></div><div class="top" style="background:#E6D9BC"></div><div class="crate" data-c="g" style="--d:#DCC89F"></div><div class="grain"></div>
+  <div class="shop"><p>高雄<br>寶來</p><b>龍山農場</b></div>
+  <div class="ln" style="left:120px;top:394px;font-size:408px"><i id="b1">果</i><i id="b2">粒</i></div>
+  <div class="ln" style="left:120px;top:774px;font-size:408px"><i id="b3">也</i><i id="b4" style="transform-origin:0 100%">小</i></div>
+  <div class="sh" id="bpsh" style="left:634px;top:1130px;width:270px;height:36px"></div>
+  <div class="p" id="bigp" style="left:660px;top:920px;width:228px;height:231px"><img src="assets/p/big-plum.webp" alt=""></div>
+  <div class="sh" id="s2sh" style="left:746px;top:1135px;width:150px;height:26px"></div>
+  <div class="pl" id="pl2" style="left:752px;top:1010px"><div class="in"><img src="assets/p/ugly-g.webp" alt=""></div></div>
+  <svg width="1080" height="1920" aria-hidden="true"><g filter="url(#pen)" transform="translate(646 1062) scale(.9) translate(-638 -1052)"><path id="ring" pathLength="100" d="M668 962 C596 936 526 992 526 1074 C526 1152 606 1186 672 1162 C738 1138 758 1052 710 990 C676 954 622 948 580 968" fill="none" stroke="#CF2A1B" stroke-width="15" stroke-linecap="round" stroke-dasharray="100 120" stroke-dashoffset="110"/></g></svg>
+</section>
+
+<!-- 3 梅精還很酸 -->
+<section id="s3" class="clip" data-start="3.7" data-duration="1.6" data-track-index="0">
+  <div class="wall" style="background:radial-gradient(circle at 50% 74%,#EBEC86,#D5D94A 46%,#CDD23E)"></div><div class="top" style="background:#BDC133"></div><div class="crate" data-c="g" style="--d:#C3C74A;--t:rgba(214,220,70,.35)"></div><div class="grain"></div>
+  <div class="shop" style="color:#23260A"><p>高雄<br>寶來</p><b>龍山農場</b></div>
+  <div class="ln" style="left:120px;top:290px;font-size:262px"><i>梅</i><i>精</i></div>
+  <div class="ln" style="left:120px;top:541px;font-size:262px"><i id="c1">還</i><i id="c2">很</i><i id="c3">酸</i></div>
+  <div class="sh" id="s3sb" style="left:232px;top:1066px;width:330px;height:60px"></div><div class="sh" id="s3sh" style="left:462px;top:1124px;width:290px;height:40px"></div>
+  <div class="p" id="mj" style="left:264px;top:796px;width:462px;height:353px"><img src="assets/p/meijing.webp" alt=""></div>
+  <p class="note" style="left:490px;top:1164px;color:#23260A">照片僅供參考，<br>包裝以實物為準</p>
+</section>
+
+<!-- 4 紫蘇梅還很慢 -->
+<section id="s4" class="clip" data-start="5.3" data-duration="2.6" data-track-index="0">
+  <div class="wall" style="background:#DCCDE8"></div><div class="top" style="background:#CBB8DB"></div><div class="crate" data-c="g" style="--d:#BBA5CF;--t:rgba(176,146,206,.62)"></div><div class="grain"></div>
+  <div class="shop" style="color:#2E1642"><p>高雄<br>寶來</p><b>龍山農場</b></div>
+  <div class="ln" style="left:120px;top:290px;font-size:250px;color:#3A1D52"><i>紫</i><i>蘇</i><i>梅</i></div>
+  <div class="ln" style="left:120px;top:530px;font-size:250px;color:#3A1D52"><i>還</i><i>很</i><i id="d3" style="transform-origin:0 100%">慢</i></div>
+  <div class="sh" id="zsh" style="left:98px;top:1126px;width:276px;height:42px"></div>
+  <div class="p" id="zs" style="left:120px;top:793px;width:232px;height:356px"><img src="assets/p/zisumei.webp" alt=""></div>
+  <p class="hei" style="left:372px;top:796px;font-size:88px;color:#3A1D52">梅胚至少</p>
+  <p class="hei" style="left:372px;top:948px;font-size:146px;color:#3A1D52">醃</p>
+  <p class="hei" style="left:738px;top:948px;font-size:146px;color:#3A1D52">年</p>
+  <div id="cal" data-layout-allow-overlap><div class="pg" id="y4" data-layout-allow-overlap><i data-layout-allow-overlap>四</i></div><div class="pg" id="y3" data-layout-allow-overlap><i data-layout-allow-overlap>三</i></div><div class="pg" id="y2" data-layout-allow-overlap><i data-layout-allow-overlap>二</i></div><div class="pg" id="y1" data-layout-allow-overlap><i data-layout-allow-overlap>一</i></div></div>
+  <p class="note" style="left:490px;top:1164px;color:#2E1642">照片僅供參考，<br>包裝以實物為準</p>
+</section>
+
+<!-- 5 但是熟了很香 -->
+<section id="s5" class="clip" data-start="7.9" data-duration="1.4" data-track-index="0">
+  <div class="wall" style="background:#F7EEDC"></div><div class="top" style="background:#E6D9BC"></div><div class="crate" data-c="g" style="--d:#DCC89F"></div>
+  <div class="fill" id="flood"><div class="wall" style="background:#F5B72B"></div><div class="top" style="background:#E9A51C"></div><div class="crate" data-c="y" style="--d:#E3A02A"></div></div><div class="grain"></div>
+  <div class="shop"><p>高雄<br>寶來</p><b>龍山農場</b></div>
+  <p class="hei" style="left:122px;top:290px;font-size:90px;letter-spacing:.01em">但是</p>
+  <div class="ln" style="left:120px;top:394px;font-size:408px"><i id="e1">熟</i><i id="e2">了</i></div>
+  <div class="ln" style="left:120px;top:774px;font-size:408px"><i id="e3">很</i><i id="e4">香</i></div>
+  <div class="sh" id="s5sh" style="left:746px;top:1135px;width:150px;height:26px"></div>
+  <div class="pl" id="pl5" style="left:752px;top:1010px"><div class="in"><img src="assets/p/ugly-g.webp" alt=""><img id="p53" src="assets/p/ugly-m.webp" alt=""><img id="p54" src="assets/p/ugly-y.webp" alt=""></div></div>
+</section>
+
+<!-- 6、7 陣頭 -->
+<section id="show" class="clip" data-start="9.3" data-duration="10.6" data-track-index="0">
+  <div class="wall" style="background:#F5B72B"></div><div class="top" id="top6" style="background:#E9A51C"></div><div class="crate" id="crate6" data-c="y" style="--d:#E3A02A"></div><div class="grain"></div>
+  <div class="shop" id="shop6"><p>高雄<br>寶來</p><b>龍山農場</b></div>
+  <div class="hang" style="top:0;height:300px;overflow:visible" data-layout-ignore><div id="eave" class="cv"><svg id="sv1" width="1080" height="250" aria-hidden="true"></svg></div></div>
+  <div class="hang" style="top:1250px;height:340px" data-layout-ignore><div id="cloth" class="cv"><svg id="sv2" width="1080" height="290" aria-hidden="true"></svg></div></div>
+  <div class="tier" id="t1" style="top:1026px"></div><div class="tier" id="t2" style="top:1106px"></div><div class="tier" id="t3" style="top:1188px;height:68px"></div>
+  <div class="row" id="r1"></div><div class="row" id="r2"></div><div class="row" id="r3"></div>
+  <div id="dim"></div>
+  <p class="note" id="n6b" style="left:120px;top:1204px;color:#FBF3E1">照片僅供參考，包裝以實物為準</p>
+  <!-- 點名：三樣依序往前跳一步 -->
+  <div class="sh" id="ks1" style="left:104px;top:1172px;width:350px;height:38px"></div><div class="co" id="k1" style="left:134px;top:735px;width:290px;height:454px"><img src="assets/p/cuimei-big.webp" alt=""></div>
+  <div class="tag" id="g1t" style="left:470px;top:880px"><div class="ln"><i>脆</i><i>梅</i></div></div>
+  <div class="sh" id="ks2" style="left:600px;top:1172px;width:290px;height:38px"></div><div class="co" id="k2" style="left:636px;top:717px;width:218px;height:472px"><img src="assets/p/meijiang-big.webp" alt=""></div>
+  <div class="tag" id="g2t" style="left:270px;top:880px"><div class="ln"><i>梅</i><i>漿</i></div></div>
+  <div class="sh" id="ks3" style="left:104px;top:1172px;width:350px;height:38px"></div><div class="co" id="k3" style="left:134px;top:719px;width:288px;height:470px"><img src="assets/p/jiangpian-big.webp" alt=""></div>
+  <div class="tag" id="g3t" style="left:470px;top:880px"><div class="ln"><i>薑</i><i>片</i></div></div>
+</section>
+<section id="s6" class="clip" data-start="9.3" data-duration="5.9" data-track-index="1">
+  <div id="board6" class="fill">
+  <div class="ln" id="l1" style="left:120px;top:340px;font-size:500px;transform-origin:0 0"><i id="f1">輸</i><i id="f2">人</i></div>
+  <div class="ln" id="l2" style="left:120px;top:841px;font-size:334px;transform-origin:0 0"><i id="g1">不</i><i id="g2">輸</i><i id="g3">陣</i></div>
+  <p class="hei plate" id="card" style="left:352px;top:292px;font-size:78px;height:122px;line-height:118px;padding:0 30px">17 項到齊</p>
+  </div>
+</section>
+<section id="s7" class="clip" data-start="15.2" data-duration="4.7" data-track-index="1">
+  <div id="board7" class="fill">
+  <p class="hei" style="left:120px;top:289px;font-size:67px">這樣還想吃？就打來</p>
+  <p class="hei" style="left:119px;top:369px;font-size:68px;line-height:96px">高雄<br>寶來</p>
+  <div class="ln" style="left:266px;top:372px;font-size:203px"><i>龍</i><i>山</i><i>農</i><i>場</i></div>
+  <p class="plate" id="tel" style="left:120px;top:576px;width:768px;height:144px;line-height:141px;font-family:Num;font-size:163px;text-align:center">07-688-2225</p>
+  </div>
+</section>
+<section id="s8" class="clip" data-start="9.3" data-duration="10.6" data-track-index="2">
+  <div class="sh" id="s6sh" style="left:746px;top:1135px;width:150px;height:26px"></div>
+  <div class="pl" id="pl6" style="left:752px;top:1010px"><div class="in"><img src="assets/p/ugly-y.webp" alt=""></div></div>
+</section>
+</div>
+<audio id="mix" class="clip" src="assets/sound.wav" data-start="0" data-duration="19.9" data-track-index="3" data-volume="1"></audio>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const F=n=>n/30,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* 水果箱：木板之間看得到梅子 */
+$$('.crate').forEach(c=>{const k=c.dataset.c;c.innerHTML=[0,1,2].map(i=>`<img src="assets/p/crate-${k}${i}.webp" alt="" style="top:${100+i*226}px">`).join('')+[0,226,452,678].map((y,i)=>`<div class="pk" style="top:${y}px;height:${i==3?150:106}px"></div>`).join('')});
+/* 帆布：上面紅白條，下面一塊深紅，下緣都是扇形 */
+const scal=(x,w,h,r)=>`M${x} -70H${x+w}V${h}A${w/2} ${r} 0 0 1 ${x} ${h}Z`;
+$('#sv1').innerHTML='<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0c00" stop-opacity=".42"/><stop offset=".55" stop-color="#3a0c00" stop-opacity=".06"/><stop offset=".8" stop-color="#3a0c00" stop-opacity=".22"/><stop offset="1" stop-color="#3a0c00" stop-opacity=".05"/></linearGradient></defs><g style="filter:drop-shadow(0 10px 9px rgba(80,30,0,.38))">'+[...Array(12)].map((_,i)=>`<path d="${scal(i*90,90,186,44)}" fill="${i%2?'#EFE0BF':'#B4291C'}"/>`).join('')+'</g>'+[...Array(12)].map((_,i)=>`<path d="${scal(i*90,90,186,44)}" fill="url(#gs)"/>`).join('')+'<rect y="180" width="1080" height="5" fill="#3a0c00" opacity=".28"/>';
+$('#sv2').innerHTML='<g style="filter:drop-shadow(0 10px 9px rgba(40,10,0,.5))">'+[...Array(12)].map((_,i)=>`<path d="${scal(i*90,90,206,44)}" fill="${i%2?'#7C150D':'#87190F'}"/>`).join('')+'</g>'+[...Array(12)].map((_,i)=>`<path d="${scal(i*90,90,206,44)}" fill="url(#gs)"/>`).join('')+'<rect y="200" width="1080" height="6" fill="#EFE0BF" opacity=".75"/>';
+/* 17 項：名稱、寬、高。照 products.json，三排 5、5、7 */
+const ROWS=[
+ {id:'r1',base:1026,it:[['meicu',143,289],['meijiang',134,290],['jiangpian',150,245],['zisumeizhi',142,289],['baixiang',128,235]]},
+ {id:'r2',base:1106,it:[['lianwu',152,199],['cuimei',128,201],['meijing',168,128],['zisumei',130,199],['mimei',128,200]]},
+ {id:'r3',base:1188,it:[['meizifen',104,132],['lvcha',104,112],['wulong',104,126],['fengli',104,127],['tianju',104,132],['qmei',104,127],['huayingzi',104,133]]}];
+const SLOT={};
+for(const r of ROWS){const W=r.it.reduce((a,b)=>a+b[1],0),g=(768-W)/(r.it.length-1);let x=120;
+ r.it.forEach(([k,w,h],i)=>{const u=document.createElement('div');u.className='u';u.dataset.k=k;u.style.cssText=`left:${x}px;top:${r.base-h}px;width:${w}px;height:${h}px`;
+  u.innerHTML=`<div class="sh" style="left:-6%;bottom:-9px;width:112%;height:24px"></div><div class="b"><img src="assets/p/${k}.webp" alt=""></div>`;$('#'+r.id).append(u);SLOT[k]={cx:x+w/2,b:r.base,w};x+=w+g})}
+</script>
+<script>
+/* 時間全部用格數寫，30fps。S1 0、S2 66、S3 111、S4 159、S5 237、S6 279、片尾 456、全長 597 */
+const tl=gsap.timeline({paused:true});
+let OFF=0;
+const T=(s,v,at,d,e)=>tl.to(s,{...v,duration:F(d),ease:e||'power2.out'},F(at+OFF)),SET=(s,v,at)=>tl.set(s,v,F(at+OFF));
+/* 手寫招牌本來就不太正：每個字先給一點歪 */
+gsap.set('#a1',{rotation:-1.2});gsap.set('#a2',{rotation:.8});gsap.set('#a3',{rotation:.6});
+gsap.set('#b1',{rotation:1});gsap.set('#b2',{rotation:-1});gsap.set('#b3',{rotation:-.8});
+
+/* ---- 1：醜梅子掉下來，彈一下，撞到「人」的腳，「人」往右歪 ---- */
+gsap.set('#a4',{transformOrigin:'90% 100%'});
+gsap.set('#pl1',{x:12,y:-470});gsap.set('#pl1 .in',{rotation:-16});gsap.set('#s1sh',{x:12,scale:.35,opacity:.25});
+T('#pl1',{y:0},3,9,'power2.in');T('#pl1 .in',{rotation:14},3,9,'none');T('#s1sh',{scale:1,opacity:1},3,9,'power2.in');
+T('#pl1',{scaleY:.82,scaleX:1.12},12,2);T('#pl1',{scaleY:1,scaleX:1},14,3);
+T('#pl1',{y:-104},14,6,'power2.out');T('#pl1',{y:0},20,6,'power2.in');T('#pl1',{x:26},14,12,'none');T('#pl1 .in',{rotation:36},14,12,'none');
+T('#s1sh',{scale:.7,x:19},14,6);T('#s1sh',{scale:1,x:26},20,6,'power2.in');
+T('#pl1',{scaleY:.92,scaleX:1.05},26,1);T('#pl1',{scaleY:1,scaleX:1},27,3);
+T('#pl1',{x:-39},27,7,'power1.in');T('#s1sh',{x:-39},27,7,'power1.in');T('#pl1 .in',{rotation:-4},27,7,'power1.in');   /* 滾回來，34 格碰到 */
+T('#pl1',{scaleX:.93,scaleY:1.04},34,1,'none');T('#pl1',{scaleX:1,scaleY:1},35,4);
+T('#a4',{x:-7},34,1,'none');T('#a4',{rotation:7},34,6,'power2.out');T('#a4',{rotation:2.6},40,5,'power2.in');T('#a4',{rotation:5},45,4);T('#a4',{rotation:4.2},49,4,'power2.inOut');
+T('#a3',{x:-6,rotation:-1.4},35,2);T('#a3',{x:-2,rotation:-.4},37,6,'power2.inOut');
+T('#a2',{rotation:2.2},45,2,'power3.out');T('#a2',{rotation:1.1},47,5,'power2.inOut');
+T('#pl1',{x:-4},35,8,'power2.out');T('#s1sh',{x:-4},35,8,'power2.out');T('#pl1 .in',{rotation:4},35,8,'power2.out');T('#pl1 .in',{rotation:0},43,6,'power2.inOut');
+
+/* ---- 2：「小」縮下去；一顆大的砸下來，把我們這顆震到旁邊，紅筆圈起來 ---- */
+gsap.set('#pl2',{x:-4});gsap.set('#s2sh',{x:-4});gsap.set('#bigp',{y:-1240,transformOrigin:'50% 100%'});gsap.set('#bpsh',{scale:.3,opacity:0});
+T('#b4',{scaleX:1.05,scaleY:1.05},69,2,'power1.out');T('#b4',{scaleX:.42,scaleY:.34},71,4,'power3.in');T('#b4',{scaleX:.42,scaleY:.46},75,3);T('#b4',{scaleX:.42,scaleY:.42},78,4,'power2.inOut');
+T('#bigp',{y:0},71,9,'power2.in');T('#bpsh',{scale:1,opacity:1},72,8,'power2.in');T('#bigp',{scaleY:.90,scaleX:1.06},80,2);T('#bigp',{scaleY:1.02,scaleX:.99},82,3);T('#bigp',{scaleY:1,scaleX:1},85,3,'power2.inOut');
+T('#pl2',{x:-188},78,10,'power1.out');T('#pl2',{y:-120},78,5,'power2.out');T('#pl2',{y:0},83,5,'power2.in');T('#pl2 .in',{rotation:-360},78,10,'power1.out');
+T('#s2sh',{x:-188},78,10,'power1.out');T('#s2sh',{scale:.6},78,5);T('#s2sh',{scale:1},83,5,'power2.in');
+T('#pl2',{scaleY:.86,scaleX:1.09},88,1);T('#pl2',{scaleY:1,scaleX:1},89,4);
+tl.to('#ring',{strokeDashoffset:0,duration:F(9),ease:'power1.inOut',autoRound:false},F(90));
+
+/* ---- 3：罐子放上桌；「酸」皺起來，憋住，再彈開 ---- */
+gsap.set('#mj',{y:-46,transformOrigin:'50% 100%'});gsap.set(['#s3sh','#s3sb'],{scale:.7,opacity:.3});gsap.set('#s3sb',{rotation:5});
+T('#mj',{y:0},111,4,'power2.in');T(['#s3sh','#s3sb'],{scale:1,opacity:1},111,4,'power2.in');T('#mj',{scaleY:.955,scaleX:1.02},115,2);T('#mj',{scaleY:1,scaleX:1},117,5);
+T('#c3',{scaleX:1.05,scaleY:.96},122,3,'power1.out');T('#c3',{scaleX:.56,scaleY:1.06,skewX:4},125,4,'power3.in');
+for(let i=0;i<7;i++)T('#c3',{rotation:i%2?2:-2,skewX:i%2?6:1,scaleX:i%2?.53:.58},129+i*2,2,'none');
+T('#c3',{scaleX:1,scaleY:1,skewX:0,rotation:0},143,7,'back.out(2.6)');
+T('#c2',{x:12,skewX:-4},125,4,'power3.in');T('#c2',{x:0,skewX:0},143,6,'back.out(2)');T('#c1',{x:6},126,4,'power2.in');T('#c1',{x:0},144,6);
+T('#mj',{scaleX:.975,scaleY:1.012,skewX:-1},126,4,'power2.in');T('#mj',{scaleX:1,scaleY:1,skewX:0},143,6,'back.out(2)');
+
+/* ---- 4：日曆一張一年撕到「四」；每撕一張「慢」才肯站直一點 ---- */
+gsap.set('#d3',{rotation:10});gsap.set('#zs',{transformOrigin:'50% 100%'});
+[['#y1',171,7.2,-1],['#y2',180,4.4,1],['#y3',189,0,-1]].forEach(([p,t,rot,sd],i)=>{
+ T(p,{rotationX:24,y:-6},t-3,3,'power1.in');T(p,{rotationX:0,y:44,x:26*sd,rotation:13*sd},t,3,'power1.out');T(p,{y:1120,x:150*sd,rotation:80*sd},t+3,9,'power2.in');SET(p,{autoAlpha:0},t+12);
+ T('#cal',{y:7},t,1);T('#cal',{y:0},t+1,4);T('#d3',{rotation:rot-1.4},t,3,'power3.out');T('#d3',{rotation:rot},t+3,4,'power2.inOut');
+ T('#zs',{scaleY:.985,scaleX:1.01},t,1);T('#zs',{scaleY:1,scaleX:1},t+1,4)});
+T('#y4',{scale:1.13,transformOrigin:'50% 50%'},190,3,'power3.out');T('#y4',{scale:1},193,5,'power2.inOut');
+T('#y4',{rotationX:20,transformOrigin:'50% 0%'},212,6,'power2.out');T('#y4',{rotationX:0},218,4,'power2.in');   /* 紙角動一下：至少四年 */
+
+/* ---- 5：醜梅子轉黃，黃色漫出來，箱子裡的也熟了 ---- */
+gsap.set('#e1',{rotation:-2});gsap.set('#e2',{rotation:1.6});gsap.set('#e3',{rotation:1.4});gsap.set('#e4',{rotation:-2});
+gsap.set(['#p53','#p54'],{opacity:0});gsap.set('#flood',{clipPath:'circle(0px at 821px 1080px)'});gsap.set('#pl5',{x:-4});gsap.set('#s5sh',{x:-4});
+T('#p53',{opacity:1},241,6,'none');T('#p54',{opacity:1},246,6,'none');
+T('#pl5',{scaleY:.88,scaleX:1.07},246,4,'power2.out');T('#pl5',{scaleY:1.14,scaleX:1.04},250,3,'power2.in');T('#pl5',{scaleY:1,scaleX:1},253,8,'back.out(3)');
+T('#flood',{clipPath:'circle(1500px at 821px 1080px)'},250,14,'power2.in');
+['#e4','#e3','#e2','#e1'].forEach((k,i)=>T(k,{rotation:0},255+i*2,8,'back.out(3)'));
+
+/* ---- 6：輸人（一聲鼓）、不輸陣（鑼） ---- */
+const cam=(t,a)=>{T('#cam',{y:a,rotation:a*.012},t,2,'power3.out');T('#cam',{y:-a*.5,rotation:-a*.006},t+2,2,'sine.inOut');T('#cam',{y:a*.22,rotation:0},t+4,2,'sine.inOut');T('#cam',{y:0},t+6,3,'sine.out')};
+gsap.set('#cam',{transformOrigin:'50% 62%'});
+SET('#l1',{scale:1.16,x:-62,y:-40,rotation:-2.2},0);T('#l1',{scale:1,x:0,y:0,rotation:0},279,3,'power3.in');cam(282,13);
+T('#f1',{scaleY:.94,scaleX:1.03},282,2);T('#f1',{scaleY:1,scaleX:1},284,4,'back.out(2)');T('#f2',{scaleY:.94,scaleX:1.03},282,2);T('#f2',{scaleY:1,scaleX:1},284,4,'back.out(2)');
+T('#l1',{y:-48},285,3,'power2.out');   /* 先往上讓位，「不輸陣」才不會疊到 */
+gsap.set(['#g1','#g2','#g3'],{autoAlpha:0,scale:1.24});gsap.set('#g1',{rotation:-6,x:-14});gsap.set('#g2',{rotation:4});gsap.set('#g3',{rotation:-4,x:34});
+[287,290,294].forEach((t,i)=>{const g='#g'+(i+1);SET(g,{autoAlpha:1},t);T(g,{scale:1,x:0,rotation:0},t,4,'power2.in');T(g,{scaleY:.90,scaleX:1.04},t+4,2);T(g,{scaleY:1,scaleX:1},t+6,5,'back.out(2)');T('#l1',{y:-48-(i+1)*3},t+4,1);T('#l1',{y:-48},t+5,2);cam(t+4,i==2?17:9)});
+OFF=8;
+/* 台階頂上來，把字頂到上面（以下格數都要加 8） */
+gsap.set('#t1',{y:240});gsap.set('#t2',{y:160});gsap.set('#t3',{y:78});gsap.set(['#t1','#t2','#t3','#n6b'],{autoAlpha:0});
+SET('#n6b',{autoAlpha:1},305);SET('#shop6',{autoAlpha:0},312);SET(['#t1','#t2','#t3'],{autoAlpha:1},304);
+T('#t3',{y:0},304,2,'power3.out');T('#t2',{y:0},305,5,'back.out(1.5)');T('#t1',{y:0},306,6,'back.out(1.5)');
+T('#l2',{y:8,scaleY:.95},299,3,'power1.out');
+T('#l2',{x:0,y:-409,scale:.9,scaleX:.9,scaleY:.9},302,7,'back.out(.8)');T('#l1',{x:0,y:-50,scale:.281},301,7,'back.out(1.5)');
+/* 踏步：每步 8 格，三排輪流從左、右、左進場，步子一步比一步小 */
+const LEFT=[830,400,215,85,0],rows=[['#r1',-1,304],['#r2',1,312],['#r3',-1,320]];
+rows.forEach(([r,dir,t0])=>{gsap.set(r,{x:dir*LEFT[0],autoAlpha:0});SET(r,{autoAlpha:1},t0);
+ for(let s=0;s<4;s++){const t=t0+s*8,land=t+8;T(r,{x:dir*LEFT[s+1]},t+1,7,'power2.inOut');
+  $$(r+' .u').forEach((u,i)=>{const b=u.querySelector('.b'),sh=u.querySelector('.sh'),lean=((s+i)%2?1:-1)*(7.5-s*.9),up=-(32+((i*7)%3)*6);
+   /* 每步：先蹲 2 格、抬 3 格、踩 3 格，落地才有重量 */
+   T(b,{scaleY:.90,scaleX:1.05},t,2,'power2.out');T(b,{y:up,rotation:lean,scaleY:1.045,scaleX:.98},t+2,3,'power2.out');T(b,{y:0,rotation:lean*.45,scaleY:1,scaleX:1},t+5,3,'power2.in');
+   T(sh,{scale:.72,opacity:.45},t+2,3);T(sh,{scale:1,opacity:1},t+5,3,'power2.in')})}
+ $$(r+' .u .b').forEach(b=>{T(b,{scaleY:.88,scaleX:1.06,rotation:0},t0+32,2,'power2.out');T(b,{scaleY:1,scaleX:1},t0+34,5,'back.out(2.2)')});
+ for(let s=1;s<=4;s++){const k=r.replace('r','t');T([k,r],{y:8},t0+s*8,2,'power3.out');T([k,r],{y:0},t0+s*8+2,4,'power2.out')}});
+[312,320,328,336,344,352].forEach((t,i)=>cam(t,i%2?8:6));
+/* 全體蹲、跳、跺腳；帆布掉下來，箱子裡的梅子也跳 */
+rows.forEach(([r],j)=>$$(r+' .u').forEach((u,i)=>{const b=u.querySelector('.b'),sh=u.querySelector('.sh'),d=(i%3)*.5;
+ T(b,{scaleY:.87,scaleX:1.06},356,4,'power2.out');T(b,{y:-(74+j*10),scaleY:1.05,scaleX:.97,rotation:(i%2?1:-1)*3},360+d,5,'power2.out');T(b,{y:0,rotation:0},365+d,5-d,'power3.in');
+ T(sh,{scale:.5,opacity:.25},360,5);T(sh,{scale:1,opacity:1},365,5,'power3.in');
+ T(b,{scaleY:.84,scaleX:1.08},370,2,'power2.out');T(b,{scaleY:1.03,scaleX:.99},372,4,'power2.inOut');T(b,{scaleY:1,scaleX:1},376,4,'power2.out')}));
+cam(370,24);
+$$('#crate6 img').forEach((m,i)=>{T(m,{y:-15},370+i,3,'power2.out');T(m,{y:0},373+i,4,'power2.in')});
+gsap.set('#eave',{y:-330});gsap.set('#cloth',{y:-340});
+T('#cloth',{y:0},370,6,'power2.in');T('#cloth',{scaleY:1.10},376,2);T('#cloth',{scaleY:.97},378,4,'sine.inOut');T('#cloth',{scaleY:1},382,4,'sine.inOut');
+T('#eave',{y:0},370,6,'power2.in');T('#eave',{scaleY:1.09},376,2);T('#eave',{scaleY:.97},378,4,'sine.inOut');T('#eave',{scaleY:1},382,4,'sine.inOut');
+['#g1','#g2','#g3'].forEach((g,i)=>{T(g,{scaleY:.9,scaleX:1.04},370+i,2);T(g,{scaleY:1,scaleX:1},372+i,6,'back.out(2)')});
+T('#board6',{y:-52},360,5);T('#board6',{y:0},365,5,'power3.in');
+/* 木牌拍上去 */
+gsap.set('#card',{autoAlpha:0,scale:1.7,rotation:9,transformOrigin:'50% 50%'});SET('#card',{autoAlpha:1},378);T('#card',{scale:1,rotation:-2.2},378,3,'power3.in');T('#card',{scale:.96},381,2);T('#card',{scale:1},383,4,'back.out(2)');
+/* 梅子：被「輸人」震飛，跺腳後掉回來，落在最後一排 */
+T('#pl6',{y:-34},270,4);T('#pl6',{y:0},274,4,'power2.in');gsap.set('#pl6',{x:-4});gsap.set('#s6sh',{x:-4});
+T('#pl6',{scaleY:.85,scaleX:1.08},274,2);T('#pl6',{y:-1330,x:30,scaleY:1.05,scaleX:.97},276,8,'power1.out');T('#pl6 .in',{rotation:200},276,8,'none');T('#s6sh',{scale:.2,opacity:0},276,5);
+SET('#pl6',{x:3,y:-1330,scale:.58},371);SET('#pl6 .in',{rotation:-120},371);T('#pl6',{y:-352},381,8,'power2.in');T('#pl6 .in',{rotation:0},381,8,'none');
+T('#pl6',{scaleY:.48,scaleX:.64},389,2);T('#pl6',{scaleY:.58,scaleX:.58},391,3);T('#pl6',{y:-388},391,4);T('#pl6',{y:-352},395,4,'power2.in');
+T('#r1 .u:last-child .b',{scaleY:.93,scaleX:1.03},389,2);T('#r1 .u:last-child .b',{scaleY:1,scaleX:1},391,6,'back.out(3)');
+
+/* ---- 點名：脆梅、梅漿、薑片，一樣 16 格 ---- */
+OFF=0;
+gsap.set('#dim',{autoAlpha:0});T('#dim',{autoAlpha:1},397,4,'none');T('#dim',{autoAlpha:0},446,4,'none');
+[['cuimei','#k1','#ks1','#g1t',398,279,-2],['meijiang','#k2','#ks2','#g2t',414,745,2],['jiangpian','#k3','#ks3','#g3t',430,278,-2]].forEach(([k,c,sh,tg,t,cx,rot])=>{
+ const s=SLOT[k],w=parseFloat($(c).style.width),sc=s.w/w,home={x:s.cx-cx,y:s.b-1189,scale:sc},slot=`.u[data-k=${k}]`;
+ gsap.set(c,{...home,autoAlpha:0});gsap.set(sh,{autoAlpha:0,scale:.4});gsap.set(tg,{autoAlpha:0,scale:1.5,rotation:rot*4,transformOrigin:'50% 50%'});
+ SET(c,{autoAlpha:1},t);SET(slot,{autoAlpha:0},t);
+ T(c,{x:0,scale:1},t,5,'power2.out');T(c,{y:-86},t,3,'power2.out');T(c,{y:0},t+3,2,'power2.in');T(sh,{autoAlpha:1,scale:1},t+2,3);
+ T(c,{scaleY:.92,scaleX:1.04},t+5,2);T(c,{scaleY:1,scaleX:1},t+7,4,'back.out(2.2)');cam(t+5,8);
+ SET(tg,{autoAlpha:1},t+3);T(tg,{scale:1,rotation:rot},t+3,3,'power3.in');T(tg,{scale:.97},t+6,2);T(tg,{scale:1},t+8,3,'back.out(2)');
+ T(c,{...home},t+15,3,'power2.in');SET(c,{autoAlpha:0},t+18);SET(slot,{autoAlpha:1},t+18);SET(sh,{autoAlpha:0},t+15);SET(tg,{autoAlpha:0},t+15)});
+
+/* ---- 7：翻牌，電話。電話和店名落定後就不動 ---- */
+OFF=33;
+gsap.set(['#board6','#board7'],{transformPerspective:1800,transformOrigin:'50% 27%'});gsap.set('#board7',{rotationX:86});
+T('#board6',{rotationX:4},415,3);T('#board6',{rotationX:-88},418,5,'power2.in');
+T('#board7',{rotationX:-9},423,4,'power2.out');T('#board7',{rotationX:4},427,3,'sine.inOut');T('#board7',{rotationX:0},430,3,'sine.out');
+T('#pl6',{y:-900},418,7,'power2.out');T('#pl6',{y:-775},425,6,'power2.in');T('#pl6',{x:4},418,13,'none');T('#pl6 .in',{rotation:360},418,13,'none');T('#pl6',{scaleY:.48,scaleX:.63},431,2);T('#pl6',{scaleY:.56,scaleX:.56},433,4);
+/* 片尾的小動作：全隊原地踏一步，梅子跟著跳 */
+OFF=0;
+[498,534].forEach((t0,n)=>rows.forEach(([r],j)=>$$(r+' .u').forEach((u,i)=>{const b=u.querySelector('.b'),t=t0+(n?($$(r+' .u').length-1-i):i)*1.5+j*2;
+ T(b,{y:-15,rotation:(i%2?2.4:-2.4)},t,3,'power2.out');T(b,{y:0,rotation:0},t+3,3,'power2.in');T(b,{scaleY:.95,scaleX:1.02},t+6,1);T(b,{scaleY:1,scaleX:1},t+7,3)})));
+[[512,-34],[548,-46]].forEach(([t,h])=>{T('#pl6',{y:-775+h,scaleY:.58,scaleX:.55},t,5,'power2.out');T('#pl6',{y:-775},t+5,5,'power2.in');T('#pl6 .in',{rotation:'+=10'},t,5);T('#pl6 .in',{rotation:'-=10'},t+5,5);T('#pl6',{scaleY:.50,scaleX:.61},t+10,1);T('#pl6',{scaleY:.56,scaleX:.56},t+11,4)});
+tl.to({},{duration:.01},19.88);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script>
+</body>
+</html>
